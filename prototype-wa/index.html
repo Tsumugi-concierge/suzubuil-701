@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="robots" content="noindex">
+<title>Suzu Verde 701 — Guest Manual (Prototype B: Wa Minimal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F4;--surface:#FFFFFF;--ink:#1F2328;--muted:#6B6F76;--line:#E7E2D9;--accent:#3F6B4F;--accent-tint:#EEF3EF;--danger:#B42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
+.hero{padding:44px 0 8px;text-align:left}
+.name{font-family:"Cormorant Garamond","Shippori Mincho",serif;font-weight:500;font-size:44px;line-height:1.05;letter-spacing:.01em;margin:0}
+.meta{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.address{margin-top:20px;color:var(--muted);font-size:14px}.address b{color:var(--ink);font-weight:600}
+.times{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:20px}
+.times div{padding:14px 18px}.times div+div{border-left:1px solid var(--line)}
+.times span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.times b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px}
+.card{display:flex;align-items:center;gap:14px;min-height:64px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);text-decoration:none;color:inherit;margin-bottom:10px}
+.card:active{background:var(--accent-tint)}.card .en{font-weight:600;font-size:17px;display:block}.card .ja{font-size:13px;color:var(--muted);display:block}
+.card .chev{margin-left:auto;color:var(--muted);font-size:20px}
+.icon{width:22px;height:22px;stroke:var(--accent);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.danger{stroke:var(--danger)}
+.note{font-size:13px;color:var(--muted);background:var(--accent-tint);border-radius:8px;padding:10px 12px;margin:4px 0 18px}
+.row{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;padding:10px 2px}
+.row .en{font-weight:500}.row .ja{font-size:13px;color:var(--muted);margin-left:6px}.row .chev{margin-left:auto;color:var(--muted)}
+.wifi-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.kv span{color:var(--muted);font-size:13px}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px "Inter",sans-serif;cursor:pointer;text-decoration:none}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.proto{margin-top:36px;color:var(--muted);font-size:12px;text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <h1 class="name">Suzu Verde</h1>
+    <p class="meta">Room 701 · Shizuoka</p>
+    <p class="address"><b>静岡県静岡市葵区西門町2-7 スズビル701</b><br>Suzu Building 701, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japan</p>
+    <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E8%A5%BF%E9%96%80%E7%94%BA2-7+%E3%82%B9%E3%82%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener">Google Maps</a><button class="btn" onclick="copyText('静岡県静岡市葵区西門町2-7 スズビル701',this)">Copy address</button></div>
+  </section>
+
+  <div class="times"><div><span>Check-in</span><b>16:00</b></div><div><span>Check-out</span><b>10:00</b></div></div>
+
+  <p class="label">Arriving</p>
+  <a class="card" href="../access/"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="en">Access</span><span class="ja">アクセス</span></span><span class="chev">›</span></a>
+  <a class="card" href="../how-to-open/"><svg class="icon" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span><span class="en">How to Open</span><span class="ja">入室方法</span></span><span class="chev">›</span></a>
+  <p class="note">Key information will be sent by message before check-in. / 鍵の情報はチェックイン前にメッセージでお送りします。</p>
+
+  <p class="label">During your stay</p>
+  <div class="wifi-box">
+    <div class="kv"><span>Wi-Fi SSID</span><b class="mono">SuzuVerde701</b></div>
+    <div class="kv"><span>Password / パスワード</span><b class="mono">hello.shizuoka</b></div>
+    <div class="actions"><button class="btn" onclick="copyText('SuzuVerde701',this)">Copy SSID</button><button class="btn" onclick="copyText('hello.shizuoka',this)">Copy password</button><a class="btn" href="../wifi/">Wi-Fi page</a></div>
+  </div>
+  <a class="row" href="../wifi/"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg><span class="en">Wi-Fi</span><span class="ja">Wi-Fi</span><span class="chev">›</span></a>
+  <a class="row" href="../house-rules/"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg><span class="en">House Rules &amp; Check-out</span><span class="ja">ハウスルール・チェックアウト</span><span class="chev">›</span></a>
+  <a class="row" href="../emergency/"><svg class="icon danger" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="en">Emergency</span><span class="ja">緊急時</span><span class="chev">›</span></a>
+
+  <p class="proto">Prototype B — Wa Minimal · Suzu Verde 701</p>
+</main>
+<script>
+function copyText(t,el){if(navigator.clipboard){navigator.clipboard.writeText(t)}var o=el.textContent;el.textContent='Copied ✓';setTimeout(function(){el.textContent=o},2000)}
+</script>
+</body>
+</html>

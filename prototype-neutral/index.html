@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F6F4">
+<meta name="robots" content="noindex">
+<title>Suzu Verde 701 — Guest Manual (Prototype A: Neutral)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F4;--surface:#FFFFFF;--border:#E6E6E2;--text:#18181B;--muted:#5A5A62;--accent:#2D4F43;--accent-soft:#EEF3F0;--danger:#B91C1C;--danger-bg:#FEF2F2}
+@media (prefers-color-scheme: dark){:root{--bg:#111214;--surface:#1C1D21;--border:#2E3036;--text:#F4F4F5;--muted:#A1A1AA;--accent:#8FC0A8;--accent-soft:#22302A;--danger:#F87171;--danger-bg:#2A1717}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:28px 16px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{border:0;background:transparent;padding:6px 12px;font:600 12px "Inter",sans-serif;color:var(--muted);cursor:pointer}
+.lang button.active{background:var(--accent);color:#fff}
+h1{font-size:clamp(28px,7vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:14px 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.rule{height:1px;background:var(--border);margin:20px 0}
+.times{display:flex;gap:16px;color:var(--muted);font-size:13px;margin-top:10px}.times b{color:var(--text);font-size:15px}
+.quick{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:12px}
+.quick h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.icon{width:20px;height:20px;stroke:var(--accent);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.danger{stroke:var(--danger)}
+.addr-ja{font-weight:600;font-size:15px}.addr-en{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 13px "Inter",sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.kv span{color:var(--muted);font-size:13px}
+.section{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 16px;text-decoration:none;color:inherit}
+.card .en{font-weight:700;font-size:17px;display:block}.card .ja{color:var(--muted);font-size:13px;display:block}
+.note{margin-top:10px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a{display:flex;flex-direction:column;gap:8px;padding:16px 14px;min-height:88px;background:var(--surface);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:inherit;font-weight:600}
+.grid a small{color:var(--muted);font-weight:400}
+.grid a.emergency{border-color:var(--danger);background:var(--danger-bg)}
+.proto{margin-top:32px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar"><span class="label">Guest Manual</span><div class="lang"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-ja" onclick="setLang('ja')">日本語</button></div></div>
+  <h1>Suzu Verde 701</h1>
+  <p class="sub" data-en="Shizuoka · Suzu Building 701" data-ja="静岡 · スズビル 701">Shizuoka · Suzu Building 701</p>
+  <div class="times"><span>Check-in <b>16:00</b></span><span>Check-out <b>10:00</b></span></div>
+  <div class="rule"></div>
+
+  <section class="quick" aria-label="Address">
+    <h2><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-en="Address" data-ja="住所">Address</span></h2>
+    <div class="addr-ja">静岡県静岡市葵区西門町2-7 スズビル701</div>
+    <div class="addr-en">Suzu Building 701, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka</div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E8%A5%BF%E9%96%80%E7%94%BA2-7+%E3%82%B9%E3%82%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener">Google Maps</a>
+      <button class="btn" onclick="copyText('静岡県静岡市葵区西門町2-7 スズビル701',this)">Copy address / 住所をコピー</button>
+    </div>
+  </section>
+
+  <section class="quick" aria-label="Wi-Fi">
+    <h2><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>Wi-Fi</h2>
+    <div class="kv"><span>SSID</span><b class="mono">SuzuVerde701</b></div>
+    <div class="kv"><span>Password / パスワード</span><b class="mono">hello.shizuoka</b></div>
+    <div class="actions"><button class="btn" onclick="copyText('SuzuVerde701',this)">Copy SSID</button><button class="btn" onclick="copyText('hello.shizuoka',this)">Copy password</button><a class="btn" href="../wifi/">Wi-Fi page</a></div>
+  </section>
+
+  <p class="section" data-en="Arriving" data-ja="到着時">Arriving</p>
+  <a class="card" href="../how-to-open/">
+    <svg class="icon" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+    <span><span class="en" data-en="How to Open" data-ja="入室方法">How to Open</span><span class="ja" data-en="How to enter your room" data-ja="お部屋への入り方">How to enter your room</span>
+    <span class="note" style="display:block">Key information will be sent by message before check-in. / 鍵の情報はチェックイン前にメッセージでお送りします。</span></span>
+  </a>
+
+  <p class="section" data-en="During your stay" data-ja="滞在中">During your stay</p>
+  <div class="grid">
+    <a href="../access/"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Access<small>アクセス</small></a>
+    <a href="../wifi/"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>Wi-Fi<small>Wi-Fi</small></a>
+    <a href="../house-rules/"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>House Rules &amp; Check-out<small>ハウスルール・チェックアウト</small></a>
+    <a class="emergency" href="../emergency/"><svg class="icon danger" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Emergency<small>緊急時</small></a>
+  </div>
+  <p class="proto">Prototype A — Neutral Hospitality · Suzu Verde 701</p>
+</main>
+<script>
+function copyText(t,el){if(navigator.clipboard){navigator.clipboard.writeText(t)}var o=el.textContent;el.textContent='Copied ✓';setTimeout(function(){el.textContent=o},2000)}
+function setLang(l){document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-ja').classList.toggle('active',l==='ja');document.documentElement.lang=l==='ja'?'ja':'en'}
+</script>
+</body>
+</html>
