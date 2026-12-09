@@ -5,66 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F4">
 <meta name="robots" content="noindex">
-<title>Suzu Verde 701 — Guest Manual (Prototype B: Wa Minimal)</title>
+<title>Suzu Verde 701 — Guest Manual (Prototype B v2: Wa Minimal, No-Photo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF8F4;--surface:#FFFFFF;--ink:#1F2328;--muted:#6B6F76;--line:#E7E2D9;--accent:#3F6B4F;--accent-tint:#EEF3EF;--danger:#B42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.6}
-.wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
-.hero{padding:44px 0 8px;text-align:left}
-.name{font-family:"Cormorant Garamond","Shippori Mincho",serif;font-weight:500;font-size:44px;line-height:1.05;letter-spacing:.01em;margin:0}
-.meta{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px}
-.address{margin-top:20px;color:var(--muted);font-size:14px}.address b{color:var(--ink);font-weight:600}
-.times{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:20px}
-.times div{padding:14px 18px}.times div+div{border-left:1px solid var(--line)}
-.times span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.times b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px}
-.card{display:flex;align-items:center;gap:14px;min-height:64px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);text-decoration:none;color:inherit;margin-bottom:10px}
-.card:active{background:var(--accent-tint)}.card .en{font-weight:600;font-size:17px;display:block}.card .ja{font-size:13px;color:var(--muted);display:block}
+:root{--bg:#F3EFE4;--surface:#FFFDF7;--ink:#1F2328;--muted:#6B6F76;--line:#E2DCCB;--ai:#2E4A62;--ai-deep:#22384C;--matcha:#3F6B4F;--matcha-tint:#EAF1EA;--cream:#FAF6E9;--gold:#B9974F;--danger:#B42318;--danger-bg:#FDF0EE}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.65;background:var(--bg);background-image:radial-gradient(#ddd6bf 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 52px}
+/* HERO — cream→pale-green gradient, leaf pattern, gold line, vertical label */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 24px 24px;background:linear-gradient(155deg,#FDF9EC 0%,#F6EFDB 38%,#E7EFE2 78%,#DCE9DC 100%);border:1px solid var(--line);box-shadow:0 12px 30px rgba(46,74,98,.13)}
+.hero svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.20;pointer-events:none}
+.hero .vert{position:absolute;top:22px;right:18px;writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;font-size:12px;letter-spacing:.34em;color:var(--ai);border-right:1px solid var(--gold);padding-right:8px}
+.hero .kicker{position:relative;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--matcha)}
+.hero h1{position:relative;font-family:"Cormorant Garamond","Shippori Mincho",serif;font-weight:600;font-size:52px;line-height:.98;letter-spacing:.01em;margin:12px 44px 4px 0;color:var(--ai-deep)}
+.hero h1 em{font-style:normal;color:var(--matcha)}
+.hero .room{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--ai);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero .room b{background:#fff;color:var(--ai-deep);border-radius:999px;padding:2px 9px;letter-spacing:0}
+.goldline{position:relative;height:2px;background:linear-gradient(90deg,var(--gold),#E4C87E,transparent);margin:18px 0 14px;border-radius:2px}
+.hero .addr{position:relative;font-size:14px}.hero .addr b{font-family:"Shippori Mincho",serif;font-size:16px}
+.hero .addr span{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;position:relative}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:7px 14px;border-radius:999px;border:1px solid #CFC7AE;background:var(--surface);color:var(--ink);font:600 12.5px "Inter",sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--ai);border-color:var(--ai);color:#fff}
+.btn.matcha{background:var(--matcha);border-color:var(--matcha);color:#fff}
+/* Times as colour blocks */
+.times{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(34,56,76,.14)}
+.times div{padding:16px 18px;color:#fff}
+.times div:first-child{background:linear-gradient(135deg,#2E4A62,#22384C)}
+.times div:last-child{background:linear-gradient(135deg,#3F6B4F,#2F523C)}
+.times span{font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.85}
+.times b{display:block;font-size:30px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.times small{opacity:.85;font-size:12px}
+/* Sections */
+.label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ai);margin:30px 2px 12px}
+.label::before{content:"";width:22px;height:2px;background:var(--gold)}
+.label::after{content:"";flex:1;height:1px;background:var(--line)}
+.chip{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.chip.ai{background:#E3EAF0}.chip.matcha{background:var(--matcha-tint)}.chip.gold{background:#F6ECD2}.chip.red{background:var(--danger-bg)}
+.icon{width:22px;height:22px;stroke:var(--ai);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.icon.matcha{stroke:var(--matcha)}.icon.gold{stroke:#8A6E2B}.icon.danger{stroke:var(--danger)}
+.card{display:flex;align-items:center;gap:14px;min-height:70px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.05);text-decoration:none;color:inherit;margin-bottom:10px}
+.card.blue{border-left-color:var(--ai)}
+.card .en{font-weight:600;font-size:17px;display:block}.card .ja{font-size:13px;color:var(--muted);display:block}
 .card .chev{margin-left:auto;color:var(--muted);font-size:20px}
-.icon{width:22px;height:22px;stroke:var(--accent);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.icon.danger{stroke:var(--danger)}
-.note{font-size:13px;color:var(--muted);background:var(--accent-tint);border-radius:8px;padding:10px 12px;margin:4px 0 18px}
-.row{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;padding:10px 2px}
-.row .en{font-weight:500}.row .ja{font-size:13px;color:var(--muted);margin-left:6px}.row .chev{margin-left:auto;color:var(--muted)}
-.wifi-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.kv span{color:var(--muted);font-size:13px}
-.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px "Inter",sans-serif;cursor:pointer;text-decoration:none}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.proto{margin-top:36px;color:var(--muted);font-size:12px;text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.08em}
+.note{font-size:13.5px;background:#FFF6D8;border:1px solid #EAD98F;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:2px 0 6px}
+.wifi{background:linear-gradient(150deg,#EAF1EA,#FDFBF2);border:1px solid #CBDCCB;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(63,107,79,.10)}
+.wifi h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;font-size:15px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.85);border:1px solid #D8E2D4;border-radius:10px;padding:10px 12px;margin-top:8px}
+.kv span{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+.row{display:flex;align-items:center;gap:14px;min-height:62px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;padding:10px 14px;margin-top:10px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.row .en{font-weight:600}.row .ja{font-size:13px;color:var(--muted);margin-left:6px}.row .chev{margin-left:auto;color:var(--muted)}
+.strip{margin-top:24px;border-radius:14px;background:linear-gradient(90deg,var(--ai-deep),var(--ai) 55%,var(--matcha));color:#F2EEE2;padding:15px 17px;font-family:"Shippori Mincho",serif;letter-spacing:.06em;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.proto{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:.1em;text-transform:uppercase}
 </style>
 </head>
 <body>
 <main class="wrap">
   <section class="hero">
-    <h1 class="name">Suzu Verde</h1>
-    <p class="meta">Room 701 · Shizuoka</p>
-    <p class="address"><b>静岡県静岡市葵区西門町2-7 スズビル701</b><br>Suzu Building 701, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japan</p>
-    <div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E8%A5%BF%E9%96%80%E7%94%BA2-7+%E3%82%B9%E3%82%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener">Google Maps</a><button class="btn" onclick="copyText('静岡県静岡市葵区西門町2-7 スズビル701',this)">Copy address</button></div>
+    <svg class="pat" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="leaf" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M36 8 C52 24 52 44 36 64 C20 44 20 24 36 8Z" fill="none" stroke="#3F6B4F" stroke-width="1.4"/><path d="M36 14 V58" stroke="#3F6B4F" stroke-width="1"/></pattern></defs><rect width="400" height="280" fill="url(#leaf)"/><circle cx="356" cy="238" r="70" fill="none" stroke="#B9974F" stroke-width="2"/></svg>
+    <span class="vert" aria-hidden="true">静岡・スズビル</span>
+    <p class="kicker">Guest Manual · Shizuoka</p>
+    <h1>Suzu <em>Verde</em></h1>
+    <span class="room">Room <b>701</b> Suzu Building</span>
+    <div class="goldline"></div>
+    <p class="addr"><b>静岡県静岡市葵区西門町2-7 スズビル701</b><br><span>Suzu Building 701, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japan</span></p>
+    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E8%A5%BF%E9%96%80%E7%94%BA2-7+%E3%82%B9%E3%82%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener">Google Maps</a><button class="btn" onclick="copyText('静岡県静岡市葵区西門町2-7 スズビル701',this)">Copy address / 住所をコピー</button><a class="btn" href="../access/">Access</a></div>
   </section>
 
-  <div class="times"><div><span>Check-in</span><b>16:00</b></div><div><span>Check-out</span><b>10:00</b></div></div>
+  <div class="times"><div><span>Check-in</span><b>16:00</b><small>チェックイン</small></div><div><span>Check-out</span><b>10:00</b><small>チェックアウト</small></div></div>
 
   <p class="label">Arriving</p>
-  <a class="card" href="../access/"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="en">Access</span><span class="ja">アクセス</span></span><span class="chev">›</span></a>
-  <a class="card" href="../how-to-open/"><svg class="icon" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span><span class="en">How to Open</span><span class="ja">入室方法</span></span><span class="chev">›</span></a>
-  <p class="note">Key information will be sent by message before check-in. / 鍵の情報はチェックイン前にメッセージでお送りします。</p>
+  <a class="card blue" href="../access/"><span class="chip ai"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="en">Access</span><span class="ja">アクセス — 建物への行き方</span></span><span class="chev">›</span></a>
+  <a class="card" href="../how-to-open/"><span class="chip gold"><svg class="icon gold" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span><span class="en">How to Open</span><span class="ja">入室方法</span></span><span class="chev">›</span></a>
+  <p class="note"><b>Key:</b> Key information will be sent by message before check-in.<br>鍵の情報はチェックイン前にメッセージでお送りします。</p>
 
   <p class="label">During your stay</p>
-  <div class="wifi-box">
-    <div class="kv"><span>Wi-Fi SSID</span><b class="mono">SuzuVerde701</b></div>
+  <section class="wifi">
+    <h3><span class="chip matcha"><svg class="icon matcha" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></span> Wi-Fi</h3>
+    <div class="kv"><span>SSID</span><b class="mono">SuzuVerde701</b></div>
     <div class="kv"><span>Password / パスワード</span><b class="mono">hello.shizuoka</b></div>
-    <div class="actions"><button class="btn" onclick="copyText('SuzuVerde701',this)">Copy SSID</button><button class="btn" onclick="copyText('hello.shizuoka',this)">Copy password</button><a class="btn" href="../wifi/">Wi-Fi page</a></div>
-  </div>
-  <a class="row" href="../wifi/"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg><span class="en">Wi-Fi</span><span class="ja">Wi-Fi</span><span class="chev">›</span></a>
-  <a class="row" href="../house-rules/"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg><span class="en">House Rules &amp; Check-out</span><span class="ja">ハウスルール・チェックアウト</span><span class="chev">›</span></a>
-  <a class="row" href="../emergency/"><svg class="icon danger" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="en">Emergency</span><span class="ja">緊急時</span><span class="chev">›</span></a>
+    <div class="actions"><button class="btn matcha" onclick="copyText('SuzuVerde701',this)">Copy SSID</button><button class="btn" onclick="copyText('hello.shizuoka',this)">Copy password</button><a class="btn" href="../wifi/">Wi-Fi page</a></div>
+  </section>
 
-  <p class="proto">Prototype B — Wa Minimal · Suzu Verde 701</p>
+  <a class="row" href="../wifi/"><span class="chip matcha"><svg class="icon matcha" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></span><span><span class="en">Wi-Fi</span><span class="ja">Wi-Fi</span></span><span class="chev">›</span></a>
+  <a class="row" href="../house-rules/"><span class="chip ai"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></span><span><span class="en">House Rules &amp; Check-out</span><span class="ja">ハウスルール・チェックアウト</span></span><span class="chev">›</span></a>
+  <a class="row" href="../emergency/"><span class="chip red"><svg class="icon danger" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="en">Emergency</span><span class="ja">緊急時</span></span><span class="chev">›</span></a>
+
+  <div class="strip"><span>よい滞在を — Have a pleasant stay</span><span>701</span></div>
+  <p class="proto">Prototype B v2 — Wa Minimal, designed to work without photos · Suzu Verde 701</p>
 </main>
 <script>
 function copyText(t,el){if(navigator.clipboard){navigator.clipboard.writeText(t)}var o=el.textContent;el.textContent='Copied ✓';setTimeout(function(){el.textContent=o},2000)}
