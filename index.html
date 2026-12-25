@@ -1,70 +1,1080 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="pageTitle">Suzu Verde 701</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/manual.css">
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fef3c7'/%3E%3Crect x='20' y='7' width='3' height='6' rx='1.5' fill='none' stroke='%232d4f43' stroke-width='1.6'/%3E%3Cpath d='M5,17 Q5,15 7,14 L16,6 L25,14 Q27,15 27,17 Z' fill='none' stroke='%232d4f43' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='7' y='16' width='18' height='11' rx='2.5' fill='none' stroke='%232d4f43' stroke-width='2'/%3E%3Cpath d='M14,27 L14,22 Q14,19.5 16,19.5 Q18,19.5 18,22 L18,27' fill='none' stroke='%232d4f43' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='21' r='2' fill='none' stroke='%232d4f43' stroke-width='1.5'/%3E%3Ccircle cx='21.5' cy='21' r='2' fill='none' stroke='%232d4f43' stroke-width='1.5'/%3E%3C/svg%3E">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f8f4">
+    <meta name="description" content="Welcome guide for Suzu Verde 701 — your cozy home in Shizuoka.">
+    <title>Welcome to Suzu Verde 701</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Core palette — preserved warmth */
+            --cream: #f4f8f4;
+            --cream-deep: #e2ece4;
+            --orange: #5b8a6e;
+            --orange-light: #cfe0d4;
+            --orange-soft: #e6efe8;
+            --teal: #3f6b4f;
+            --teal-light: #dcebe0;
+            --teal-dark: #2d4f43;
+            --teal-soft: #eef4ee;
+            --dusty-rose: #c17b7b;
+            --dusty-rose-light: #f0d4d4;
+            --dusty-rose-soft: #f7e5e5;
+            --green-dark: #3a6b52;
+            --green-soft: #dbe8df;
+            --text-dark: #3a3232;
+            --text-mid: #6b5a5a;
+            --text-soft: #9a8585;
+            --white: #ffffff;
+            --ink-15: rgba(58,50,50,0.15);
+
+            /* Layered shadows for depth without heaviness */
+            --shadow-xs: 0 1px 2px rgba(70,100,80,0.06);
+            --shadow-sm: 0 2px 8px rgba(70,100,80,0.09);
+            --shadow-md: 0 4px 18px rgba(70,100,80,0.12);
+            --shadow-lg: 0 10px 34px rgba(70,100,80,0.18);
+            --shadow-hover: 0 14px 38px rgba(70,100,80,0.22);
+
+            --r-sm: 10px;
+            --r-md: 16px;
+            --r-lg: 22px;
+            --r-xl: 28px;
+
+            --ease-pop: cubic-bezier(.34,1.56,.64,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+            line-height: 1.55;
+        }
+
+        /* Soft warm gradient blobs — ambience */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(4px);
+        }
+        body::before {
+            top: -120px; right: -100px;
+            width: 360px; height: 360px;
+            background: radial-gradient(circle, var(--orange-light) 0%, transparent 68%);
+        }
+        body::after {
+            bottom: -140px; left: -120px;
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, var(--teal-light) 0%, transparent 70%);
+        }
+
+        /* Subtle paper texture overlay for warmth */
+        main::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: radial-gradient(circle at 20% 10%, rgba(255,255,255,0.35) 0, transparent 40%),
+                              radial-gradient(circle at 80% 90%, rgba(255,255,255,0.25) 0, transparent 40%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .skip-link {
+            position: absolute; left: -9999px;
+            top: 10px;
+            background: var(--orange); color: #fff;
+            padding: 10px 16px; border-radius: 999px;
+            font-weight: 800;
+            z-index: 1000;
+        }
+        .skip-link:focus { left: 10px; }
+
+        main { position: relative; max-width: 560px; margin: 0 auto; z-index: 1; }
+
+        /* Language switcher styles moved to assets/i18n.css */
+
+        /* ─── Hero ─── */
+        .hero {
+            text-align: center;
+            padding: 54px 24px 28px;
+            position: relative;
+        }
+        .hero-house {
+            display: inline-block;
+            font-size: 68px;
+            line-height: 1;
+            margin-bottom: 10px;
+            animation: floatHouse 3.5s ease-in-out infinite;
+            filter: drop-shadow(0 8px 14px rgba(240,130,74,0.25));
+        }
+        @keyframes floatHouse {
+            0%,100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            font-size: clamp(2rem, 7vw, 3rem);
+            color: var(--teal-dark);
+            line-height: 1.15;
+            text-shadow: 3px 3px 0 var(--teal-soft);
+            margin-bottom: 8px;
+            letter-spacing: 0.01em;
+        }
+        .hero-sub {
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+        .hero-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: var(--text-mid);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(240,130,74,0.18);
+            max-width: calc(100% - 32px); justify-content: center; text-align: center; line-height: 1.45; white-space: normal;
+        }
+
+        /* ─── Wi-Fi card ─── */
+        .wifi-card {
+            margin: 8px 16px 28px;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            border-radius: var(--r-xl);
+            padding: 18px 18px 16px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            animation: slideDown 0.5s ease both;
+        }
+        .wifi-card::before {
+            content: '📶';
+            position: absolute;
+            right: -6px; top: -10px;
+            font-size: 84px;
+            opacity: 0.10;
+            transform: rotate(-12deg);
+        }
+        .wifi-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .wifi-head-label {
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+            flex: 1;
+        }
+        .wifi-head-emoji {
+            font-size: 1.4rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+        }
+        .qr-toggle {
+            border: 1.5px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .qr-toggle:hover,
+        .qr-toggle:focus-visible {
+            background: rgba(255,255,255,0.28);
+            border-color: rgba(255,255,255,0.6);
+            outline: none;
+        }
+        .qr-toggle .qr-ico { font-size: 0.9rem; }
+
+        .wifi-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .wifi-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: var(--r-md);
+            color: inherit;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s, transform 0.15s var(--ease-pop);
+            width: 100%;
+        }
+        .wifi-row:hover,
+        .wifi-row:focus-visible {
+            background: rgba(255,255,255,0.22);
+            outline: none;
+        }
+        .wifi-row:active { transform: scale(0.98); }
+        .wifi-row.copied { background: rgba(127,255,176,0.35); }
+        .wifi-row-label {
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            min-width: 56px;
+        }
+        .wifi-row-val {
+            flex: 1;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.02em;
+            word-break: break-all;
+        }
+        .wifi-row-action {
+            font-size: 0.95rem;
+            opacity: 0.75;
+            flex-shrink: 0;
+            transition: transform 0.3s var(--ease-pop);
+        }
+        .wifi-row:hover .wifi-row-action { transform: scale(1.15); opacity: 1; }
+
+        .wifi-qr {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background: #fff;
+            border-radius: var(--r-md);
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .wifi-qr.visible { display: block; }
+        .wifi-qr canvas, .wifi-qr img {
+            display: block;
+            margin: 0 auto 8px;
+            max-width: 200px;
+            height: auto;
+            image-rendering: pixelated;
+        }
+        .wifi-qr-hint {
+            font-size: 0.78rem;
+            color: var(--text-mid);
+            font-weight: 700;
+        }
+
+        /* ─── Toast ─── */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--text-dark);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s var(--ease-pop);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ─── Menu groups ─── */
+        .menu { padding: 0 16px; }
+        .menu-group { margin-bottom: 18px; }
+        .menu-group-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 4px 12px;
+        }
+        .menu-group-title {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: var(--orange);
+            letter-spacing: 0.02em;
+        }
+        .menu-group-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--orange-light), transparent);
+            border-radius: 2px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .pl-btn {
+            background: var(--white);
+            border-radius: var(--r-lg);
+            padding: 18px 12px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-sm);
+            border: 1.5px solid transparent;
+            transition: transform 0.22s var(--ease-pop), box-shadow 0.22s ease, border-color 0.2s ease, background 0.2s ease;
+            animation: popIn 0.4s var(--ease-pop) both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pl-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--btn-accent, var(--orange));
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .pl-btn:hover,
+        .pl-btn:focus-visible,
+        .pl-btn:active {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--btn-accent, var(--orange));
+            outline: none;
+        }
+        .pl-btn:hover::before,
+        .pl-btn:focus-visible::before { opacity: 1; }
+
+        .pl-icon-wrap {
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--btn-tint, var(--orange-soft));
+            transition: transform 0.3s var(--ease-pop);
+        }
+        .pl-btn:hover .pl-icon-wrap { transform: scale(1.08) rotate(-5deg); }
+        .pl-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+        }
+        .pl-en {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--btn-accent, var(--orange));
+            text-align: center;
+            line-height: 1.2;
+        }
+        .pl-ja {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-mid);
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        /* Color tokens per button — 12 total */
+        .pl-btn:nth-of-type(1) { --btn-accent: var(--orange);     --btn-tint: var(--orange-soft);     animation-delay: 0.05s; }
+        .pl-btn:nth-of-type(2) { --btn-accent: var(--teal-dark);  --btn-tint: var(--teal-soft);       animation-delay: 0.1s; }
+        .pl-btn:nth-of-type(3) { --btn-accent: var(--dusty-rose); --btn-tint: var(--dusty-rose-soft); animation-delay: 0.15s; }
+        .pl-btn:nth-of-type(4) { --btn-accent: var(--green-dark); --btn-tint: var(--green-soft);      animation-delay: 0.2s; }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.88) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── Chat ─── */
+        .chat-section {
+            margin: 28px 16px 0;
+            position: relative;
+        }
+
+        .chat-box {
+            background: var(--white);
+            border-radius: var(--r-xl);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            border: 1.5px solid var(--orange-light);
+        }
+        .chat-header {
+            background: linear-gradient(135deg, var(--orange) 0%, #e05a28 100%);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .chat-header::after {
+            content: '';
+            position: absolute;
+            right: -20px; top: -20px;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+        }
+        .chat-avatar {
+            width: 42px; height: 42px;
+            background: rgba(255,255,255,0.28);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .chat-hd-text { position: relative; z-index: 1; }
+        .chat-hd-name {
+            font-weight: 900;
+            font-size: 1rem;
+            color: #fff;
+            letter-spacing: 0.02em;
+        }
+        .chat-hd-status {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.88);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .online-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #7fffb0;
+            display: inline-block;
+            margin-right: 5px;
+            animation: blink 1.6s ease infinite;
+            box-shadow: 0 0 6px rgba(127,255,176,0.7);
+        }
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .chat-msgs {
+            height: 220px;
+            overflow-y: auto;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .chat-msgs::-webkit-scrollbar { width: 4px; }
+        .chat-msgs::-webkit-scrollbar-track { background: transparent; }
+        .chat-msgs::-webkit-scrollbar-thumb { background: var(--orange-light); border-radius: 4px; }
+
+        .msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 0.87rem;
+            line-height: 1.55;
+            font-weight: 600;
+            animation: msgPop 0.3s var(--ease-pop) both;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        @keyframes msgPop {
+            from { opacity: 0; transform: scale(0.92) translateY(4px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .msg.bot {
+            background: var(--teal-soft);
+            color: var(--text-dark);
+            border-radius: 4px 16px 16px 16px;
+            align-self: flex-start;
+        }
+        .msg.user {
+            background: var(--orange);
+            color: #fff;
+            border-radius: 16px 4px 16px 16px;
+            align-self: flex-end;
+        }
+        .msg.typing {
+            background: var(--teal-soft);
+            border-radius: 4px 16px 16px 16px;
+            align-self: flex-start;
+            padding: 14px 18px;
+        }
+        .typing-dots { display: flex; gap: 4px; align-items: center; }
+        .typing-dots span {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--teal-dark);
+            opacity: 0.6;
+            animation: dot 1.2s ease infinite;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes dot {
+            0%,80%,100% { transform: scale(0.9); opacity: 0.5; }
+            40% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .quick-chips {
+            display: flex;
+            gap: 6px;
+            padding: 0 14px 12px;
+            flex-wrap: wrap;
+            border-bottom: 1.5px solid var(--orange-soft);
+        }
+        .chip {
+            background: var(--cream);
+            border: 1.5px solid var(--orange-light);
+            color: var(--text-mid);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .chip:hover,
+        .chip:focus-visible {
+            background: var(--orange);
+            color: #fff;
+            border-color: var(--orange);
+            outline: none;
+        }
+
+        .chat-input-row {
+            display: flex;
+            padding: 12px 14px;
+            gap: 8px;
+            background: var(--cream);
+        }
+        .chat-input {
+            flex: 1;
+            border: 1.5px solid var(--orange-light);
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: var(--white);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .chat-input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(240,130,74,0.15);
+        }
+        .chat-input::placeholder { color: #bba; }
+        .send-btn {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: var(--orange);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+            transition: transform 0.2s var(--ease-pop), background 0.2s;
+            flex-shrink: 0;
+        }
+        .send-btn:hover,
+        .send-btn:focus-visible {
+            transform: scale(1.1);
+            background: #e05a28;
+            outline: none;
+        }
+        .send-btn:active { transform: scale(0.94); }
+
+        /* ─── Emergency strip ─── */
+        .emergency-strip {
+            margin: 20px 16px 28px;
+            background: linear-gradient(135deg, #c0383a 0%, #a02020 100%);
+            border-radius: var(--r-lg);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .emergency-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .em-icon { font-size: 1.4rem; }
+        .em-title {
+            font-weight: 900;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.9);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .em-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+        .em-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 10px 6px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: var(--r-md);
+            color: #fff;
+            text-decoration: none;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.15s var(--ease-pop);
+        }
+        .em-btn:hover,
+        .em-btn:focus-visible {
+            background: rgba(255,255,255,0.28);
+            outline: none;
+        }
+        .em-btn:active { transform: scale(0.97); }
+        .em-btn-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+        .em-btn-num {
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+
+        /* ─── Footer ─── */
+        .site-footer {
+            text-align: center;
+            padding: 20px 16px 32px;
+            color: var(--text-soft);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .site-footer .heart { color: var(--dusty-rose); }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .hero-house { animation: none; }
+            .online-dot { animation: none; }
+        }
+
+        /* Larger screens: single column stays centered and snug */
+        @media (min-width: 520px) {
+            .btn-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+   <link rel="stylesheet" href="assets/cute-pack.css">
+   <link rel="stylesheet" href="assets/i18n.css">
+  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(90,140,110,.18);--cp-dot-1:rgba(140,180,155,.10);}</style>
 </head>
 <body>
-<div class="lang-bar">
-  <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
-  <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
-  <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">ZH</button>
-  <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">KO</button>
-  <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
-  <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
-</div>
-<div class="top-bar">
-  
-  <span class="top-emoji">🌿</span>
-  <div class="top-title" data-i18n="pageTitle">Suzu Verde 701</div>
-</div>
-<div class="content">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="hero">
-    <span class="big">🌿</span>
-    <h2 data-i18n="welcome">Welcome to Suzu Verde 701</h2>
-    <p class="addr">静岡県静岡市葵区西門町2-7 スズビル701<br>Suzu Building 701, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japan</p>
-    <div class="chips">
-      <span class="chip"><span data-i18n="checkin">Check-in</span> <b>16:00</b></span>
-      <span class="chip"><span data-i18n="checkout">Check-out</span> <b>10:00</b></span>
+    <nav class="lang-switcher" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" aria-label="English">EN</button>
+        <button class="lang-btn" data-lang="ja" aria-label="日本語">JA</button>
+        <button class="lang-btn" data-lang="zh" aria-label="中文">ZH</button>
+        <button class="lang-btn" data-lang="ko" aria-label="한국어">KO</button>
+        <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+        <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
+    </nav>
+
+    <main id="main">
+        <header class="hero">
+            <span class="hero-house" aria-hidden="true">🏠</span>
+            <h1>Suzu Verde 701</h1>
+            <p class="hero-sub" data-i18n="headerSub">Welcome Guide ✨ Welcome!</p>
+            <p class="hero-location" data-i18n="heroLocation">📍 Room 701, Suzu Building, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japan</p>
+        </header>
+
+        <section class="wifi-card" aria-labelledby="wifi-title">
+            <div class="wifi-head">
+                <span class="wifi-head-emoji" aria-hidden="true">📶</span>
+                <span class="wifi-head-label" id="wifi-title" data-i18n="wifiLabel">Wi-Fi</span>
+                <button class="qr-toggle" id="qrToggle" onclick="toggleQR()" aria-expanded="false" aria-controls="wifiQr">
+                    <span class="qr-ico">▣</span>
+                    <span data-i18n="qrBtn">QR</span>
+                </button>
+            </div>
+            <div class="wifi-rows">
+                <button class="wifi-row" onclick="copyWifi(this, 'SuzuVerde701')" aria-label="Copy network name">
+                    <span class="wifi-row-label" data-i18n="ssidLabel">Network</span>
+                    <span class="wifi-row-val">SuzuVerde701</span>
+                    <span class="wifi-row-action" aria-hidden="true">⧉</span>
+                </button>
+                <button class="wifi-row" onclick="copyWifi(this, 'hello.shizuoka')" aria-label="Copy password">
+                    <span class="wifi-row-label" data-i18n="passLabel">Password</span>
+                    <span class="wifi-row-val">hello.shizuoka</span>
+                    <span class="wifi-row-action" aria-hidden="true">⧉</span>
+                </button>
+            </div>
+            <div class="wifi-qr" id="wifiQr">
+                <img id="wifiQrImg" alt="Wi-Fi QR code" width="200" height="200">
+                <p class="wifi-qr-hint" data-i18n="qrHint">Scan with your camera to connect</p>
+            </div>
+        </section>
+
+        <nav class="menu" aria-label="Guest menu">
+            <div class="menu-group">
+                <div class="menu-group-head">
+                    <span class="menu-group-title" data-i18n="catArrive">Arriving</span>
+                    <span class="menu-group-line"></span>
+                </div>
+                <div class="btn-grid">
+                    <a href="access/" class="pl-btn">
+                        <span class="pl-icon-wrap"><span class="pl-icon" aria-hidden="true">🏠</span></span>
+                        <span class="pl-en" data-i18n="btn1">Route to Accommodations</span>
+                        <span class="pl-ja">宿泊施設へのルート</span>
+                    </a>
+                    
+                    <a href="how-to-open/" class="pl-btn">
+                        <span class="pl-icon-wrap"><span class="pl-icon" aria-hidden="true">🔑</span></span>
+                        <span class="pl-en" data-i18n="btn3">How to Open</span>
+                        <span class="pl-ja">鍵の開け方</span>
+                    </a>
+                    
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-group-head">
+                    <span class="menu-group-title" data-i18n="catInside">Inside the Home</span>
+                    <span class="menu-group-line"></span>
+                </div>
+                <div class="btn-grid">
+                    <a href="house-rules/" class="pl-btn">
+                        <span class="pl-icon-wrap"><span class="pl-icon" aria-hidden="true">📋</span></span>
+                        <span class="pl-en" data-i18n="btn4">House Rules</span>
+                        <span class="pl-ja">ハウスルール</span>
+                    </a>
+                    
+                    
+                    
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-group-head">
+                    <span class="menu-group-title" data-i18n="catHelp">Help & Neighborhood</span>
+                    <span class="menu-group-line"></span>
+                </div>
+                <div class="btn-grid">
+                    
+                    
+                    
+                    <a href="emergency/" class="pl-btn">
+                        <span class="pl-icon-wrap"><span class="pl-icon" aria-hidden="true">📞</span></span>
+                        <span class="pl-en" data-i18n="btn11">Emergency</span>
+                        <span class="pl-ja">緊急時の連絡</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        
+
+        <aside class="emergency-strip" aria-labelledby="em-title">
+            <div class="emergency-head">
+                <span class="em-icon" aria-hidden="true">🚨</span>
+                <span class="em-title" id="em-title" data-i18n="emergencyTitle">Emergency</span>
+            </div>
+            <div class="em-buttons">
+                <a href="tel:119" class="em-btn">
+                    <span class="em-btn-label" data-i18n="emFire">🚒 Fire</span>
+                    <span class="em-btn-num">119</span>
+                </a>
+                <a href="tel:119" class="em-btn">
+                    <span class="em-btn-label" data-i18n="emAmb">🚑 Ambulance</span>
+                    <span class="em-btn-num">119</span>
+                </a>
+                <a href="tel:110" class="em-btn">
+                    <span class="em-btn-label" data-i18n="emPolice">👮 Police</span>
+                    <span class="em-btn-num">110</span>
+                </a>
+            </div>
+        </aside>
+
+        <footer class="site-footer">
+            <p>Made with <span class="heart">♥</span> for our guests · Suzu Verde 701</p>
+        </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span aria-hidden="true">✓</span>
+        <span id="toastText">Copied!</span>
     </div>
-  </div>
-  <div class="menu">
-    <a href="access/"><span class="em">📍</span><span class="lb" data-i18n="mAccess">Access</span></a>
-    <a href="how-to-open/"><span class="em">🔑</span><span class="lb" data-i18n="mOpen">How to Open</span></a>
-    <a href="wifi/"><span class="em">📶</span><span class="lb" data-i18n="mWifi">Wi-Fi</span></a>
-    <a href="house-rules/"><span class="em">📋</span><span class="lb" data-i18n="mRules">House Rules</span></a>
-    <a href="emergency/"><span class="em">📞</span><span class="lb" data-i18n="mEmergency">Emergency</span></a>
-  </div>
-  <div style="height:16px"></div>
-  <div class="tel-row">
-    <a class="tel-btn" href="tel:119"><span class="em">🚒</span><span class="t" data-i18n="fire">Fire</span><span class="n">119</span></a>
-    <a class="tel-btn" href="tel:119"><span class="em">🚑</span><span class="t" data-i18n="amb">Ambulance</span><span class="n">119</span></a>
-    <a class="tel-btn" href="tel:110"><span class="em">👮</span><span class="t" data-i18n="police">Police</span><span class="n">110</span></a>
-  </div>
 
-</div>
-<script>
-const S={"en": {"backToMenu": "← Back to Menu", "pageTitle": "Suzu Verde 701", "welcome": "Welcome to Suzu Verde 701", "addrLabel": "Address", "checkin": "Check-in", "checkout": "Check-out", "mAccess": "Access", "mOpen": "How to Open", "mWifi": "Wi-Fi", "mRules": "House Rules", "mEmergency": "Emergency", "fire": "Fire", "amb": "Ambulance", "police": "Police"}, "ja": {"backToMenu": "← メニューへ戻る", "pageTitle": "Suzu Verde 701", "welcome": "ようこそ Suzu Verde 701 へ", "addrLabel": "住所", "checkin": "チェックイン", "checkout": "チェックアウト", "mAccess": "アクセス", "mOpen": "入室方法", "mWifi": "Wi-Fi", "mRules": "ハウスルール", "mEmergency": "緊急時", "fire": "火事", "amb": "救急", "police": "警察"}, "zh": {"backToMenu": "← 返回菜单", "pageTitle": "Suzu Verde 701", "welcome": "欢迎来到 Suzu Verde 701", "addrLabel": "地址", "checkin": "入住", "checkout": "退房", "mAccess": "交通", "mOpen": "入室方法", "mWifi": "Wi-Fi", "mRules": "房屋守则", "mEmergency": "紧急情况", "fire": "火灾", "amb": "急救", "police": "警察"}, "ko": {"backToMenu": "← 메뉴로 돌아가기", "pageTitle": "Suzu Verde 701", "welcome": "Suzu Verde 701에 오신 것을 환영합니다", "addrLabel": "주소", "checkin": "체크인", "checkout": "체크아웃", "mAccess": "오시는 길", "mOpen": "입실 방법", "mWifi": "Wi-Fi", "mRules": "하우스 룰", "mEmergency": "긴급 상황", "fire": "화재", "amb": "구급", "police": "경찰"}, "fr": {"backToMenu": "← Retour au menu", "pageTitle": "Suzu Verde 701", "welcome": "Bienvenue à Suzu Verde 701", "addrLabel": "Adresse", "checkin": "Arrivée", "checkout": "Départ", "mAccess": "Accès", "mOpen": "Comment entrer", "mWifi": "Wi-Fi", "mRules": "Règles de la maison", "mEmergency": "Urgence", "fire": "Incendie", "amb": "Ambulance", "police": "Police"}, "es": {"backToMenu": "← Volver al menú", "pageTitle": "Suzu Verde 701", "welcome": "Bienvenido a Suzu Verde 701", "addrLabel": "Dirección", "checkin": "Entrada", "checkout": "Salida", "mAccess": "Acceso", "mOpen": "Cómo entrar", "mWifi": "Wi-Fi", "mRules": "Normas de la casa", "mEmergency": "Emergencia", "fire": "Incendio", "amb": "Ambulancia", "police": "Policía"}};
-function setLang(lang){
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var k = el.getAttribute('data-i18n');
-    if (S[lang] && S[lang][k] !== undefined) el.innerHTML = S[lang][k];
-  });
-  document.querySelectorAll('.lang-btn').forEach(function(b){
-    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-  });
-  try { localStorage.setItem('suzu701_lang', lang); } catch(e) {}
-}
-(function(){
-  var saved = null;
-  try { saved = localStorage.getItem('suzu701_lang'); } catch(e) {}
-  setLang(saved && S[saved] ? saved : 'en');
-})();
-</script>
+    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@master/qrcode.min.js" defer></script>
+    <script>
+        // ── Suzu Verde 701 設定（ここだけ変更）───────────────────────────
+        
+
+        const WIFI = { ssid: 'SuzuVerde701', password: 'hello.shizuoka', type: 'WPA' };
+
+        let currentLang = 'en';
+        let history = [];
+
+        const LANG_DATA = {
+            en: { copied: 'Copied!' },
+            ja: { copied: 'コピーしました！' },
+            zh: { copied: '已复制！' },
+            ko: { copied: '복사되었습니다!' },
+            fr: { copied: 'Copié !' },
+            es: { copied: '¡Copiado!' },
+        };
+
+        const UI_STRINGS = {
+            en: {
+                headerSub:      'Welcome Guide ✨ Welcome!',
+                heroLocation: '📍 Room 701, Suzu Building, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japan',
+                wifiLabel:      'Wi-Fi',
+                ssidLabel:      'Network',
+                passLabel:      'Password',
+                qrBtn:          'QR',
+                qrHint:         'Scan with your camera to connect',
+                catArrive:      'Arriving',
+                catInside:      'Inside the Home',
+                catHelp:        'Help & Neighborhood',
+                btn1: 'Route to Accommodations', btn2: 'By Taxi', btn3: 'How to Open', btn4: 'House Rules',
+                btn5: 'Equipment', btn6: 'Nearby Shops', btn7: 'Parking', btn8: 'Trash',
+                btn9: 'Laundry', btn10: 'Circuit Breaker', btn11: 'Emergency', btn12: 'Gas Reset',
+                emergencyTitle: 'Emergency',
+                emFire: '🚒 Fire', emAmb: '🚑 Ambulance', emPolice: '👮 Police',
+                chipCheckin: '🕐 Check-in time?', chipCheckout: '🕔 Check-out time?', chipWifi: '📶 Wi-Fi?',
+            },
+            ja: {
+                headerSub:      'ウェルカムガイド ✨ ようこそ！',
+                heroLocation: '📍 静岡県静岡市葵区西門町2-7 スズビル701号室',
+                wifiLabel:      'Wi-Fi',
+                ssidLabel:      'SSID',
+                passLabel:      'パスワード',
+                qrBtn:          'QR',
+                qrHint:         'カメラでスキャンして接続',
+                catArrive:      'お越しの際に',
+                catInside:      '室内のご案内',
+                catHelp:        'ヘルプ・周辺情報',
+                btn1: '宿泊施設へのルート', btn2: 'タクシーをご利用の場合', btn3: '鍵の開け方', btn4: 'ハウスルール',
+                btn5: '設備について', btn6: '近隣のお店情報', btn7: '駐車場情報', btn8: 'ゴミの出し方',
+                btn9: '洗濯機の使い方', btn10: 'ブレーカーについて', btn11: '緊急時の連絡', btn12: 'ガスメーター復帰',
+                emergencyTitle: '緊急連絡先',
+                emFire: '🚒 消防', emAmb: '🚑 救急', emPolice: '👮 警察',
+                chipCheckin: '🕐 チェックイン時間', chipCheckout: '🕔 チェックアウト時間', chipWifi: '📶 Wi-Fi',
+            },
+            zh: {
+                headerSub:      '欢迎指南 ✨ 欢迎您！',
+                heroLocation: '📍 日本静冈县静冈市葵区西门町2-7 Suzu大楼701室',
+                wifiLabel:      'Wi-Fi',
+                ssidLabel:      '网络',
+                passLabel:      '密码',
+                qrBtn:          'QR',
+                qrHint:         '用相机扫描即可连接',
+                catArrive:      '到达',
+                catInside:      '屋内信息',
+                catHelp:        '帮助与周边',
+                btn1: '前往住宿的路线', btn2: '乘坐出租车', btn3: '如何开门', btn4: '房屋规则',
+                btn5: '设施说明', btn6: '附近商店', btn7: '停车场信息', btn8: '垃圾处理方法',
+                btn9: '洗衣机使用方法', btn10: '断路器说明', btn11: '紧急联系', btn12: '燃气表复位',
+                emergencyTitle: '紧急联系',
+                emFire: '🚒 消防', emAmb: '🚑 救护', emPolice: '👮 警察',
+                chipCheckin: '🕐 入住时间？', chipCheckout: '🕔 退房时间？', chipWifi: '📶 Wi-Fi？',
+            },
+            ko: {
+                headerSub:      '환영 가이드 ✨ 환영합니다！',
+                heroLocation: '📍 일본 시즈오카현 시즈오카시 아오이구 니시몬초 2-7 스즈 빌딩 701호',
+                wifiLabel:      'Wi-Fi',
+                ssidLabel:      '네트워크',
+                passLabel:      '비밀번호',
+                qrBtn:          'QR',
+                qrHint:         '카메라로 스캔하여 연결',
+                catArrive:      '도착 안내',
+                catInside:      '실내 안내',
+                catHelp:        '도움말 & 주변',
+                btn1: '숙소까지 가는 길', btn2: '택시 이용 방법', btn3: '문 여는 방법', btn4: '하우스 규칙',
+                btn5: '시설 안내', btn6: '근처 상점', btn7: '주차장 안내', btn8: '쓰레기 버리는 방법',
+                btn9: '세탁기 사용법', btn10: '차단기 안내', btn11: '긴급 연락처', btn12: '가스 미터 복구',
+                emergencyTitle: '긴급 연락처',
+                emFire: '🚒 소방', emAmb: '🚑 구급', emPolice: '👮 경찰',
+                chipCheckin: '🕐 체크인 시간?', chipCheckout: '🕔 체크아웃 시간?', chipWifi: '📶 Wi-Fi?',
+            },
+            fr: {
+                headerSub:      'Guide de bienvenue ✨ Bienvenue !',
+                heroLocation: '📍 Chambre 701, bâtiment Suzu, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japon',
+                wifiLabel:      'Wi-Fi',
+                ssidLabel:      'Réseau',
+                passLabel:      'Mot de passe',
+                qrBtn:          'QR',
+                qrHint:         'Scannez avec votre caméra pour vous connecter',
+                catArrive:      'Arrivée',
+                catInside:      'Dans le logement',
+                catHelp:        'Aide & Quartier',
+                btn1: 'Itinéraire vers l\'hébergement', btn2: 'En taxi', btn3: 'Comment ouvrir la porte', btn4: 'Règlement intérieur',
+                btn5: 'Équipements', btn6: 'Commerces à proximité', btn7: 'Parking', btn8: 'Collecte des ordures',
+                btn9: 'Utilisation du lave-linge', btn10: 'Disjoncteur', btn11: 'Urgences', btn12: 'Réinitialisation gaz',
+                emergencyTitle: 'Urgences',
+                emFire: '🚒 Pompiers', emAmb: '🚑 Ambulance', emPolice: '👮 Police',
+                chipCheckin: '🕐 Heure d\'arrivée ?', chipCheckout: '🕔 Heure de départ ?', chipWifi: '📶 Wi-Fi ?',
+            },
+            es: {
+                headerSub:      'Guía de bienvenida ✨ ¡Bienvenido/a!',
+                heroLocation: '📍 Habitación 701, edificio Suzu, 2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka, Japón',
+                wifiLabel:      'Wi-Fi',
+                ssidLabel:      'Red',
+                passLabel:      'Contraseña',
+                qrBtn:          'QR',
+                qrHint:         'Escanea con tu cámara para conectar',
+                catArrive:      'Al llegar',
+                catInside:      'Dentro del alojamiento',
+                catHelp:        'Ayuda y barrio',
+                btn1: 'Ruta al alojamiento', btn2: 'En taxi', btn3: 'Cómo abrir la puerta', btn4: 'Normas de la casa',
+                btn5: 'Equipamiento', btn6: 'Tiendas cercanas', btn7: 'Aparcamiento', btn8: 'Gestión de residuos',
+                btn9: 'Uso de la lavadora', btn10: 'Interruptor automático', btn11: 'Emergencias', btn12: 'Reinicio de gas',
+                emergencyTitle: 'Emergencias',
+                emFire: '🚒 Bomberos', emAmb: '🚑 Ambulancia', emPolice: '👮 Policía',
+                chipCheckin: '🕐 ¿Hora de entrada?', chipCheckout: '🕔 ¿Hora de salida?', chipWifi: '📶 ¿Wi-Fi?',
+            },
+        };
+
+        // Translations applied via assets/i18n.js
+
+        /* ── Wi-Fi copy ── */
+        async function copyWifi(btn, text) {
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch {}
+                ta.remove();
+            }
+            btn.classList.add('copied');
+            setTimeout(() => btn.classList.remove('copied'), 900);
+            showToast(LANG_DATA[currentLang]?.copied || 'Copied!');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+
+        /* ── Wi-Fi QR ── */
+        let qrRendered = false;
+        function toggleQR() {
+            const panel = document.getElementById('wifiQr');
+            const btn = document.getElementById('qrToggle');
+            const open = !panel.classList.contains('visible');
+            panel.classList.toggle('visible', open);
+            btn.setAttribute('aria-expanded', String(open));
+            if (open && !qrRendered) renderQR();
+        }
+
+        function wifiQrString() {
+            const esc = s => String(s).replace(/([\\;,":])/g, '\\$1');
+            return `WIFI:T:${WIFI.type};S:${esc(WIFI.ssid)};P:${esc(WIFI.password)};;`;
+        }
+
+        function renderQR() {
+            const img = document.getElementById('wifiQrImg');
+            const payload = wifiQrString();
+            const tryLib = () => {
+                if (typeof QRCode === 'undefined') return false;
+                try {
+                    const tmp = document.createElement('div');
+                    new QRCode(tmp, { text: payload, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+                    const canvas = tmp.querySelector('canvas');
+                    if (canvas) { img.src = canvas.toDataURL('image/png'); qrRendered = true; return true; }
+                    const imgEl = tmp.querySelector('img');
+                    if (imgEl && imgEl.src) { img.src = imgEl.src; qrRendered = true; return true; }
+                } catch {}
+                return false;
+            };
+            if (tryLib()) return;
+            img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(payload)}`;
+            qrRendered = true;
+        }
+
+        
+
+        // Initialize shared i18n
+        window.addEventListener('DOMContentLoaded', () => {
+            I18N.init({
+                strings: UI_STRINGS,
+                onChange: (lang) => { currentLang = lang; }
+            });
+        });
+    </script>
+    <script src="assets/i18n.js" defer></script>
+  <script src="assets/cute-pack.js" defer></script>
 </body>
 </html>
