@@ -15,9 +15,9 @@
   z-index: 100;
   display: flex;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
-  max-width: 240px;
+  max-width: 94vw;
 }
 
 /* On sub pages we often place switcher under the top bar; allow static layout too */
@@ -29,7 +29,8 @@ body .lang-bar { position: static; right: auto; top: auto; justify-content: cent
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: 5px 8px;
+  white-space: nowrap;
   font: 800 0.72rem -apple-system, BlinkMacSystemFont, 'Nunito', system-ui, sans-serif;
   color: var(--i18n-text-mid);
   cursor: pointer;
