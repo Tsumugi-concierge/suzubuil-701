@@ -3,31 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to Open — Suzu Verde 701</title>
+<title data-i18n="pageTitle">How to Open</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-<style>
-  :root{--accent:#3f6b4f;--accent-light:#dcebe0;--cream:#f4f8f4;--text-dark:#2e3833;--text-mid:#5d6d63;}
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
-  .lang-bar{display:flex;justify-content:center;gap:6px;padding:10px 12px 2px;flex-wrap:wrap;}
-  .lang-btn{background:rgba(63,107,79,0.12);color:var(--text-mid);border:1px solid rgba(63,107,79,0.35);border-radius:20px;padding:4px 12px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;}
-  .lang-btn.active,.lang-btn:hover{background:var(--accent);color:#fff;}
-  .top-bar{background:linear-gradient(135deg,var(--accent) 0%,#2d4f43 100%);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
-  .back-btn{background:rgba(255,255,255,0.25);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:#fff;text-decoration:none;flex-shrink:0;}
-  .back-btn:hover{background:rgba(255,255,255,0.4);}
-  .top-title{font-family:'Pacifico',cursive;font-size:1.3rem;color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,0.2);flex:1;}
-  .top-emoji{font-size:1.8rem;}
-  .content{padding:20px 16px 40px;max-width:640px;margin:0 auto;}
-  .back-footer{text-align:center;margin-top:28px;padding-bottom:20px;}
-  .back-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;background:var(--accent-light);padding:12px 24px;border-radius:50px;}
-  .back-footer a:hover{opacity:0.8;}
-  .notice-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(63,107,79,0.15);margin-bottom:24px;}
-  .notice-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
-  .notice-title{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--accent);margin-bottom:16px;}
-  .notice-body{font-size:0.95rem;line-height:1.8;color:var(--text-mid);}
-  .notice-body strong{color:var(--accent);display:block;margin-top:12px;font-size:1rem;}
-  .pill{display:inline-block;background:var(--accent-light);color:var(--accent);font-weight:800;font-size:0.8rem;border-radius:20px;padding:3px 12px;margin-bottom:14px;}
-</style>
+<link rel="stylesheet" href="../assets/manual.css">
 </head>
 <body>
 <div class="lang-bar">
@@ -44,7 +22,8 @@
   <div class="top-title" data-i18n="pageTitle">How to Open</div>
 </div>
 <div class="content">
-  <div style="text-align:center;"><span class="pill">Suzu Verde 701</span></div>
+
+  <div class="pill-wrap"><span class="pill">Suzu Verde 701</span></div>
   <div class="notice-card">
     <span class="notice-icon">📋</span>
     <div class="notice-title" data-i18n="cardTitle">Check-in Information</div>
@@ -53,33 +32,25 @@
       <strong data-i18n="cardSub">Please complete the registration form sent to you before your arrival 😊</strong>
     </div>
   </div>
-  <div class="back-footer">
-    <a href="../" data-i18n="backToMenu">← Back to Menu</a>
-  </div>
+<div class="back-footer"><a href="../" data-i18n="backToMenu">← Back to Menu</a></div>
 </div>
 <script>
-const S={
-  en:{pageTitle:"How to Open",cardTitle:"Check-in Information",cardBody:"The check-in instructions including door codes and key box information will be sent to you after we receive your guest registration form.",cardSub:"Please complete the registration form sent to you before your arrival 😊",backToMenu:"← Back to Menu"},
-  ja:{pageTitle:"入室方法",cardTitle:"チェックイン情報について",cardBody:"宿泊者名簿のご提出後に、ドアコードやキーボックスの情報を含むチェックイン案内をお送りさせていただいています。",cardSub:"ご到着前に、お送りした宿泊者名簿フォームのご記入をお願いいたします 😊",backToMenu:"← メニューへ戻る"},
-  zh:{pageTitle:"入室方法",cardTitle:"入住信息",cardBody:"收到您提交的住客登记表后，我们将向您发送包含门锁密码和钥匙箱信息在内的入住说明。",cardSub:"请在抵达前填写我们发送给您的住客登记表 😊",backToMenu:"← 返回菜单"},
-  ko:{pageTitle:"입실 방법",cardTitle:"체크인 안내",cardBody:"숙박자 명부를 제출해 주신 후, 도어 코드 및 키박스 정보를 포함한 체크인 안내를 보내드립니다.",cardSub:"도착 전에 보내드린 숙박자 등록 양식을 작성해 주세요 😊",backToMenu:"← 메뉴로 돌아가기"},
-  fr:{pageTitle:"Comment entrer",cardTitle:"Informations d’arrivée",cardBody:"Les instructions d’arrivée incluant le code de la porte et les informations du boîtier à clés vous seront envoyées après réception de votre formulaire d’enregistrement.",cardSub:"Veuillez remplir le formulaire d’enregistrement envoyé avant votre arrivée 😊",backToMenu:"← Retour au menu"},
-  es:{pageTitle:"Cómo entrar",cardTitle:"Información de entrada",cardBody:"Las instrucciones de entrada, incluyendo los códigos de la puerta y la caja de llaves, se le enviarán tras recibir su formulario de registro de huéspedes.",cardSub:"Por favor complete el formulario de registro enviado antes de su llegada 😊",backToMenu:"← Volver al menú"}
-};
+const S={"en": {"backToMenu": "← Back to Menu", "pageTitle": "How to Open", "cardTitle": "Check-in Information", "cardBody": "The check-in instructions including door codes and key box information will be sent to you after we receive your guest registration form.", "cardSub": "Please complete the registration form sent to you before your arrival 😊"}, "ja": {"backToMenu": "← メニューへ戻る", "pageTitle": "入室方法", "cardTitle": "チェックイン情報について", "cardBody": "宿泊者名簿のご提出後に、ドアコードやキーボックスの情報を含むチェックイン案内をお送りさせていただいています。", "cardSub": "ご到着前に、お送りした宿泊者名簿フォームのご記入をお願いいたします 😊"}, "zh": {"backToMenu": "← 返回菜单", "pageTitle": "入室方法", "cardTitle": "入住信息", "cardBody": "收到您提交的住客登记表后，我们将向您发送包含门锁密码和钥匙箱信息在内的入住说明。", "cardSub": "请在抵达前填写我们发送给您的住客登记表 😊"}, "ko": {"backToMenu": "← 메뉴로 돌아가기", "pageTitle": "입실 방법", "cardTitle": "체크인 안내", "cardBody": "숙박자 명부를 제출해 주신 후, 도어 코드 및 키박스 정보를 포함한 체크인 안내를 보내드립니다.", "cardSub": "도착 전에 보내드린 숙박자 등록 양식을 작성해 주세요 😊"}, "fr": {"backToMenu": "← Retour au menu", "pageTitle": "Comment entrer", "cardTitle": "Informations d’arrivée", "cardBody": "Les instructions d’arrivée incluant le code de la porte et les informations du boîtier à clés vous seront envoyées après réception de votre formulaire d’enregistrement.", "cardSub": "Veuillez remplir le formulaire d’enregistrement envoyé avant votre arrivée 😊"}, "es": {"backToMenu": "← Volver al menú", "pageTitle": "Cómo entrar", "cardTitle": "Información de entrada", "cardBody": "Las instrucciones de entrada, incluyendo los códigos de la puerta y la caja de llaves, se le enviarán tras recibir su formulario de registro de huéspedes.", "cardSub": "Por favor complete el formulario de registro enviado antes de su llegada 😊"}};
 function setLang(lang){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var k = el.getAttribute('data-i18n');
-    if (S[lang] && S[lang][k]) el.innerHTML = S[lang][k];
+    if (S[lang] && S[lang][k] !== undefined) el.innerHTML = S[lang][k];
   });
   document.querySelectorAll('.lang-btn').forEach(function(b){
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
-  localStorage.setItem('suzu701_lang', lang);
+  try { localStorage.setItem('suzu701_lang', lang); } catch(e) {}
 }
 (function(){
-  var saved = localStorage.getItem('suzu701_lang');
-  if (saved && S[saved]) setLang(saved);
+  var saved = null;
+  try { saved = localStorage.getItem('suzu701_lang'); } catch(e) {}
+  setLang(saved && S[saved] ? saved : 'en');
 })();
 </script>
 </body>

@@ -1,33 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2faf0">
-  <title>Wi-Fi — Suzu Verde 701</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="pageTitle">Wi-Fi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/manual.css">
 </head>
 <body>
-<main>
-  <header class="top">
-    <a class="back" href="../" aria-label="Back">‹</a>
-    <span class="top-emoji" aria-hidden="true">📶</span>
-    <h1>Wi-Fi</h1>
-  </header>
+<div class="lang-bar">
+  <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
+  <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">ZH</button>
+  <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">KO</button>
+  <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+</div>
+<div class="top-bar">
+  <a href="../" class="back-btn">←</a>
+  <span class="top-emoji">📶</span>
+  <div class="top-title" data-i18n="pageTitle">Wi-Fi</div>
+</div>
+<div class="content">
 
-  <section class="content">
-    <h2>Wi-Fi</h2>
-    <p>Please connect to the network below.<br>下記のネットワークに接続してください。</p>
-    <div class="important">
-      SSID: <code>SuzuVerde701</code><br>
-      Password / パスワード: <code>hello.shizuoka</code>
-    </div>
-    <p>You can also connect by scanning the Wi-Fi QR code posted in the room.<br>室内に掲示されたWi-Fi用QRコードからも接続できます。</p>
-  </section>
-
-</main>
+  <div class="card">
+    <p data-i18n="lead">Please connect to the network below.</p>
+    <div class="kv"><span class="k" data-i18n="ssid">SSID</span><span class="v">SuzuVerde701</span></div>
+    <div class="kv"><span class="k" data-i18n="pw">Password</span><span class="v">hello.shizuoka</span></div>
+  </div>
+  <div class="card">
+    <p data-i18n="qr">You can also connect by scanning the Wi-Fi QR code posted in the room.</p>
+  </div>
+<div class="back-footer"><a href="../" data-i18n="backToMenu">← Back to Menu</a></div>
+</div>
+<script>
+const S={"en": {"backToMenu": "← Back to Menu", "pageTitle": "Wi-Fi", "lead": "Please connect to the network below.", "ssid": "SSID", "pw": "Password", "qr": "You can also connect by scanning the Wi-Fi QR code posted in the room."}, "ja": {"backToMenu": "← メニューへ戻る", "pageTitle": "Wi-Fi", "lead": "下記のネットワークに接続してください。", "ssid": "SSID", "pw": "パスワード", "qr": "室内に掲示されたWi-Fi用QRコードからも接続できます。"}, "zh": {"backToMenu": "← 返回菜单", "pageTitle": "Wi-Fi", "lead": "请连接以下网络。", "ssid": "SSID", "pw": "密码", "qr": "也可以扫描房间内张贴的 Wi-Fi 二维码连接。"}, "ko": {"backToMenu": "← 메뉴로 돌아가기", "pageTitle": "Wi-Fi", "lead": "아래 네트워크에 연결해 주세요.", "ssid": "SSID", "pw": "비밀번호", "qr": "객실에 게시된 Wi-Fi QR 코드를 스캔하여 연결할 수도 있습니다."}, "fr": {"backToMenu": "← Retour au menu", "pageTitle": "Wi-Fi", "lead": "Veuillez vous connecter au réseau ci-dessous.", "ssid": "SSID", "pw": "Mot de passe", "qr": "Vous pouvez aussi vous connecter en scannant le QR code Wi-Fi affiché dans la chambre."}, "es": {"backToMenu": "← Volver al menú", "pageTitle": "Wi-Fi", "lead": "Conéctese a la red siguiente.", "ssid": "SSID", "pw": "Contraseña", "qr": "También puede conectarse escaneando el código QR de Wi-Fi colocado en la habitación."}};
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (S[lang] && S[lang][k] !== undefined) el.innerHTML = S[lang][k];
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  try { localStorage.setItem('suzu701_lang', lang); } catch(e) {}
+}
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('suzu701_lang'); } catch(e) {}
+  setLang(saved && S[saved] ? saved : 'en');
+})();
+</script>
 </body>
 </html>
