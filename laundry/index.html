@@ -2,46 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fef3c7'/%3E%3Crect x='20' y='7' width='3' height='6' rx='1.5' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Cpath d='M5,17 Q5,15 7,14 L16,6 L25,14 Q27,15 27,17 Z' fill='none' stroke='%235b8a6e' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='7' y='16' width='18' height='11' rx='2.5' fill='none' stroke='%235b8a6e' stroke-width='2'/%3E%3Cpath d='M14,27 L14,22 Q14,19.5 16,19.5 Q18,19.5 18,22 L18,27' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3Ccircle cx='21.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laundry — Suzu Verde 701</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
 <style>
-  :root{--accent: #3f6b4f;--accent-light: #dcebe0;--cream:#f4f8f4;--text-dark:#3a3232;--text-mid:#6b5a5a;}
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
-  .top-bar{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 70%,black) 100%);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
-  .back-btn{background:rgba(255,255,255,0.25);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:#fff;text-decoration:none;flex-shrink:0;transition:background 0.2s;}
-  .back-btn:hover{background:rgba(255,255,255,0.4);}
-  .top-title{font-family:'Pacifico',cursive;font-size:1.3rem;color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,0.2);flex:1;}
-  .top-emoji{font-size:1.8rem;}
-  .content{padding:20px 16px 40px;max-width:640px;margin:0 auto;}
-  .back-footer{text-align:center;margin-top:28px;padding-bottom:20px;}
-  .back-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;background:var(--accent-light);padding:12px 24px;border-radius:50px;transition:opacity 0.2s;}
-  .back-footer a:hover{opacity:0.8;}
-  /* Language switcher styles moved to shared assets/i18n.css */
-  .notice-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
-  .notice-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
-  .notice-title{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--accent);margin-bottom:16px;}
-  .notice-body{font-size:0.95rem;line-height:1.8;color:var(--text-mid);}
-  .notice-body strong{color:var(--accent);display:block;margin-top:12px;font-size:1rem;}
+  :root {
+    --accent: #3f6b4f;
+    --accent-light: #dcebe0;
+    --cream: #f4f8f4;
+    --text-dark: #3a3232;
+    --text-mid: #6b5a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; }
+  .top-bar {
+    background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, black) 100%);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.25);
+    border: none;
+    border-radius: 50%;
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.4); }
+  .top-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    color: #fff;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.2);
+    flex: 1;
+  }
+  .top-emoji { font-size: 1.8rem; }
+  .content { padding: 20px 16px 40px; max-width: 600px; margin: 0 auto; }
+  .content img:last-child { margin-bottom: 0; }
+  .back-footer {
+    text-align: center;
+    margin-top: 28px;
+    padding-bottom: 20px;
+  }
+  .back-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+  .back-footer a:hover { transform: scale(1.04); }
+
+  .lang-bar{display:flex;justify-content:center;gap:6px;padding:10px 16px;flex-wrap:wrap;background:var(--cream);}
+  .lang-btn{border:2px solid var(--accent-light);background:rgba(255,255,255,0.92);border-radius:50px;padding:4px 9px;font-family:'Nunito',sans-serif;font-size:0.72rem;font-weight:800;color:var(--text-mid);cursor:pointer;transition:all 0.2s;box-shadow:0 2px 8px rgba(120,80,60,0.12);}
+  .lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .lang-btn:hover:not(.active){border-color:var(--accent);color:var(--accent);}
+  .info-card{background:#fff;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 2px 12px rgba(120,80,60,0.08);font-size:0.9rem;line-height:1.7;color:var(--text-mid);}
+  .info-card h3{font-size:0.95rem;font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .info-card ul{padding-left:1.2em;}
+  .info-card li{margin-bottom:4px;}
+  .tel{font-size:1.1rem;font-weight:900;color:var(--text-dark);letter-spacing:0.03em;}
 </style>
-<link rel="stylesheet" href="../assets/i18n.css">
+    <link rel="stylesheet" href="../assets/style-sub.css">
+  <link rel="stylesheet" href="../assets/i18n.css">
   <link rel="stylesheet" href="../assets/cute-pack.css">
-  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(90,140,110,.18);--cp-dot-1:rgba(140,180,155,.10);}</style>
-<style>
-  .item-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(90,120,100,0.12);margin-bottom:18px;}
-  .item-photo{width:100%;border-radius:12px;display:block;margin-bottom:12px;}
-  .item-title{font-weight:900;color:var(--accent);font-size:1.05rem;margin-bottom:6px;}
-  .item-body{font-size:0.93rem;line-height:1.75;color:var(--text-mid);}
-  .text-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:24px 22px;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
-  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start;text-align:left;}
-  .step-n{background:var(--accent);color:#fff;border-radius:50%;width:27px;height:27px;flex:0 0 27px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.88rem;margin-top:2px;}
-  .step-t{font-size:0.94rem;line-height:1.75;color:var(--text-mid);}
-  .warn-card{background:#fff7ed;border:3px solid #d97706;border-radius:16px;padding:22px;margin-bottom:24px;}
-  .warn-title{font-weight:900;color:#b45309;margin-bottom:8px;}
-  .warn-body{font-size:0.93rem;line-height:1.75;color:#7c4a12;}
-</style>
+  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(220,140,90,.18);--cp-dot-1:rgba(240,170,120,.10);}</style>
 </head>
 <body>
 <div class="lang-bar">
@@ -58,22 +101,16 @@
   <div class="top-title" data-i18n="pageTitle">Laundry</div>
 </div>
 <div class="content">
-  <div class="item-card">
-    <img class="item-photo" src="img/washer.jpg" alt="">
-    <div class="item-body" data-i18n="intro">The washing machine is a washer-dryer. The Wash & Dry course washes and dries in one cycle.</div>
-    <div class="step"><div class="step-n">1</div><div class="step-t" data-i18n="s1">Press the power button (電源 入).</div></div>
-    <div class="step"><div class="step-n">2</div><div class="step-t" data-i18n="s2">Put the laundry in and close the door.</div></div>
-    <div class="step"><div class="step-n">3</div><div class="step-t" data-i18n="s3">Put detergent in the detergent tray.</div></div>
-    <div class="step"><div class="step-n">4</div><div class="step-t" data-i18n="s4">Choose a course: 標準 (Standard), or 洗〜乾 (Wash & Dry) to dry as well.</div></div>
-    <div class="step"><div class="step-n">5</div><div class="step-t" data-i18n="s5">Press スタート (Start).</div></div>
-  </div>
-  <div class="back-footer">
+  <img src="img/washer.jpg" alt="Washing machine">
+
+  <div class="info-card"><p data-i18n="laundryTip">Detergent, fabric softener, and laundry nets are stored near the washing machine — feel free to use them!</p></div><div class="info-card"><h3 data-i18n="laundryHow">How to use the washing machine</h3><ul><li data-i18n="step1">① Press ON/OFF to turn on</li><li data-i18n="step2">② Select mode: Wash-Dry / Wash only / Dry only</li><li data-i18n="step3">③ Select course: Regular or Quick</li><li data-i18n="step4">④ Put detergent in the RIGHT slot, softener in the LEFT slot</li><li data-i18n="step5">⑤ Press START/STOP to begin</li></ul></div>
+<div class="back-footer">
     <a href="../" data-i18n="backToMenu">← Back to Menu</a>
   </div>
 </div>
+
 <script>
-const S={"en": {"intro": "The washing machine is a washer-dryer. The Wash & Dry course washes and dries in one cycle.", "s1": "Press the power button (電源 入).", "s2": "Put the laundry in and close the door.", "s3": "Put detergent in the detergent tray.", "s4": "Choose a course: 標準 (Standard), or 洗〜乾 (Wash & Dry) to dry as well.", "s5": "Press スタート (Start).", "backToMenu": "← Back to Menu", "pageTitle": "Laundry"}, "ja": {"intro": "洗濯乾燥機です。「洗〜乾」コースなら洗濯から乾燥まで続けて行います。", "s1": "電源を入れます。", "s2": "洗濯物を入れてドアを閉めます。", "s3": "洗剤投入口に洗剤を入れます。", "s4": "コースを選びます（標準／洗〜乾は乾燥まで行います）。", "s5": "スタートを押します。", "backToMenu": "← メニューへ戻る", "pageTitle": "洗濯"}, "zh": {"intro": "这是洗烘一体机。选择“洗〜乾”程序可一次完成洗涤和烘干。", "s1": "按下电源键。", "s2": "放入衣物并关好机门。", "s3": "在洗涤剂盒中加入洗衣液。", "s4": "选择程序：標準（标准），或洗〜乾（洗涤并烘干）。", "s5": "按下启动键（スタート）。", "backToMenu": "← 返回菜单", "pageTitle": "洗衣"}, "ko": {"intro": "세탁건조기입니다. '洗〜乾' 코스를 선택하면 세탁부터 건조까지 한 번에 진행됩니다.", "s1": "전원을 켭니다.", "s2": "세탁물을 넣고 문을 닫습니다.", "s3": "세제 투입구에 세제를 넣습니다.", "s4": "코스를 선택합니다(標準 표준 / 洗〜乾은 건조까지).", "s5": "시작(スタート)을 누릅니다.", "backToMenu": "← 메뉴로 돌아가기", "pageTitle": "세탁"}, "fr": {"intro": "La machine est un lave-linge séchant. Le programme 洗〜乾 lave et sèche en un seul cycle.", "s1": "Allumez la machine (電源).", "s2": "Mettez le linge et fermez la porte.", "s3": "Versez la lessive dans le bac prévu.", "s4": "Choisissez un programme : 標準 (standard) ou 洗〜乾 (lavage + séchage).", "s5": "Appuyez sur スタート (démarrer).", "backToMenu": "← Retour au menu", "pageTitle": "Laverie"}, "es": {"intro": "La máquina es una lavadora-secadora. El programa 洗〜乾 lava y seca en un solo ciclo.", "s1": "Encienda la máquina (電源).", "s2": "Ponga la ropa y cierre la puerta.", "s3": "Ponga detergente en el compartimento.", "s4": "Elija un programa: 標準 (estándar) o 洗〜乾 (lavar y secar).", "s5": "Pulse スタート (inicio).", "backToMenu": "← Volver al menú", "pageTitle": "Lavandería"}};
-</script>
+const S={"en":{"pageTitle":"Laundry","laundryTip":"Detergent, fabric softener, and laundry nets are stored near the washing machine — feel free to use them!","laundryHow":"How to use the washing machine","step1":"① Press ON/OFF to turn on","step2":"② Select mode: Wash-Dry / Wash only / Dry only","step3":"③ Select course: Regular or Quick","step4":"④ Put detergent in the RIGHT slot, softener in the LEFT slot","step5":"⑤ Press START/STOP to begin","backToMenu":"← Back to Menu"},"ja":{"pageTitle":"洗濯","laundryTip":"洗剤・柔軟剤・洗濯ネットは洗濯機の近くに置いてあります。自由にお使いください！","laundryHow":"洗濯機の使い方","step1":"① ON/OFFボタンを押して電源を入れる","step2":"② モードを選択: 洗い→乾燥 / 洗いのみ / 乾燥のみ","step3":"③ コースを選択: 通常 または 時短","step4":"④ 洗剤は右側、柔軟剤は左側の投入口に入れる","step5":"⑤ START/STOPボタンを押してスタート","backToMenu":"← メニューへ戻る"},"zh":{"pageTitle":"洗衣","laundryTip":"洗涤剂、柔顺剂和洗衣网放在洗衣机旁，请随意使用！","laundryHow":"洗衣机使用方法","step1":"① 按ON/OFF开机","step2":"② 选择模式：洗涤+烘干 / 仅洗涤 / 仅烘干","step3":"③ 选择程序：普通 或 快洗","step4":"④ 洗涤剂放右槽，柔顺剂放左槽","step5":"⑤ 按START/STOP开始","backToMenu":"← 返回菜单"},"ko":{"pageTitle":"세탁","laundryTip":"세제, 섬유유연제, 세탁망은 세탁기 근처에 있습니다. 자유롭게 사용하세요！","laundryHow":"세탁기 사용 방법","step1":"① ON/OFF 버튼으로 전원 켜기","step2":"② 모드 선택: 세탁+건조 / 세탁만 / 건조만","step3":"③ 코스 선택: 일반 또는 빠른 세탁","step4":"④ 세제는 오른쪽, 유연제는 왼쪽 투입구에 넣기","step5":"⑤ START/STOP 버튼으로 시작","backToMenu":"← 메뉴로 돌아가기"},"fr":{"pageTitle":"Laverie","laundryTip":"La lessive, l'adoucissant et les filets sont pres du lave-linge — utilisez-les librement！","laundryHow":"Utilisation du lave-linge","step1":"① Appuyer sur ON/OFF pour allumer","step2":"② Choisir le mode: Lavage+Sechage / Lavage seul / Sechage seul","step3":"③ Choisir le programme: Normal ou Rapide","step4":"④ Lessive dans le compartiment DROIT, adoucissant dans le GAUCHE","step5":"⑤ Appuyer sur START/STOP pour demarrer","backToMenu":"← Retour au menu"},"es":{"pageTitle":"Lavanderia","laundryTip":"El detergente, suavizante y bolsas de lavado estan junto a la lavadora. Uselos libremente！","laundryHow":"Como usar la lavadora","step1":"① Presionar ON/OFF para encender","step2":"② Seleccionar modo: Lavado+Secado / Solo lavado / Solo secado","step3":"③ Seleccionar ciclo: Normal o Rapido","step4":"④ Detergente en ranura DERECHA, suavizante en IZQUIERDA","step5":"⑤ Presionar START/STOP para iniciar","backToMenu":"← Volver al menu"}};
 <script src="../assets/i18n.js"></script>
 <script>
   I18N.init({ strings: S });
