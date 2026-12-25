@@ -745,30 +745,6 @@
         <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
     </nav>
 
-        <section class="chat-section" aria-labelledby="chat-title">
-            <div class="chat-box">
-                <div class="chat-header">
-                    <div class="chat-avatar" aria-hidden="true">🤖</div>
-                    <div class="chat-hd-text">
-                        <div class="chat-hd-name" id="chat-title">Suzu Assistant</div>
-                        <div class="chat-hd-status"><span class="online-dot" aria-hidden="true"></span><span id="statusText">Always here to help!</span></div>
-                    </div>
-                </div>
-                <div class="chat-msgs" id="chatMsgs" aria-live="polite">
-                    <div class="msg bot">Hi! 😊 Welcome to Suzu Verde 701!<br>How can I help you today?</div>
-                </div>
-                <div class="quick-chips" id="quickChips" aria-label="Suggested questions">
-                    <button type="button" class="chip" data-chip="chipCheckin" onclick="askChip(this)">🕐 Check-in time?</button>
-                    <button type="button" class="chip" data-chip="chipCheckout" onclick="askChip(this)">🕔 Check-out time?</button>
-                    <button type="button" class="chip" data-chip="chipWifi" onclick="askChip(this)">📶 Wi-Fi?</button>
-                </div>
-                <div class="chat-input-row">
-                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a question…" aria-label="Type your question">
-                    <button class="send-btn" onclick="sendMessage()" aria-label="Send message">➤</button>
-                </div>
-            </div>
-        </section>
-
     <main id="main">
         <header class="hero">
             <span class="hero-house" aria-hidden="true">🏠</span>
@@ -882,6 +858,30 @@
         </nav>
 
         
+
+        <section class="chat-section" aria-labelledby="chat-title">
+            <div class="chat-box">
+                <div class="chat-header">
+                    <div class="chat-avatar" aria-hidden="true">🤖</div>
+                    <div class="chat-hd-text">
+                        <div class="chat-hd-name" id="chat-title">Suzu Assistant</div>
+                        <div class="chat-hd-status"><span class="online-dot" aria-hidden="true"></span><span id="statusText">Always here to help!</span></div>
+                    </div>
+                </div>
+                <div class="chat-msgs" id="chatMsgs" aria-live="polite">
+                    <div class="msg bot">Hi! 😊 Welcome to Suzu Verde 701!<br>How can I help you today?</div>
+                </div>
+                <div class="quick-chips" id="quickChips" aria-label="Suggested questions">
+                    <button type="button" class="chip" data-chip="chipCheckin" onclick="askChip(this)">🕐 Check-in time?</button>
+                    <button type="button" class="chip" data-chip="chipCheckout" onclick="askChip(this)">🕔 Check-out time?</button>
+                    <button type="button" class="chip" data-chip="chipWifi" onclick="askChip(this)">📶 Wi-Fi?</button>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a question…" aria-label="Type your question">
+                    <button class="send-btn" onclick="sendMessage()" aria-label="Send message">➤</button>
+                </div>
+            </div>
+        </section>
 
         <aside class="emergency-strip" aria-labelledby="em-title">
             <div class="emergency-head">
