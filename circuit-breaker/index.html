@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fef3c7'/%3E%3Crect x='20' y='7' width='3' height='6' rx='1.5' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Cpath d='M5,17 Q5,15 7,14 L16,6 L25,14 Q27,15 27,17 Z' fill='none' stroke='%235b8a6e' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='7' y='16' width='18' height='11' rx='2.5' fill='none' stroke='%235b8a6e' stroke-width='2'/%3E%3Cpath d='M14,27 L14,22 Q14,19.5 16,19.5 Q18,19.5 18,22 L18,27' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3Ccircle cx='21.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Breaker — Suzu Verde 701</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{--accent: #3f6b4f;--accent-light: #dcebe0;--cream:#f4f8f4;--text-dark:#3a3232;--text-mid:#6b5a5a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
+  .top-bar{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 70%,black) 100%);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
+  .back-btn{background:rgba(255,255,255,0.25);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:#fff;text-decoration:none;flex-shrink:0;transition:background 0.2s;}
+  .back-btn:hover{background:rgba(255,255,255,0.4);}
+  .top-title{font-family:'Pacifico',cursive;font-size:1.3rem;color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,0.2);flex:1;}
+  .top-emoji{font-size:1.8rem;}
+  .content{padding:20px 16px 40px;max-width:640px;margin:0 auto;}
+  .back-footer{text-align:center;margin-top:28px;padding-bottom:20px;}
+  .back-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;background:var(--accent-light);padding:12px 24px;border-radius:50px;transition:opacity 0.2s;}
+  .back-footer a:hover{opacity:0.8;}
+  /* Language switcher styles moved to shared assets/i18n.css */
+  .notice-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .notice-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
+  .notice-title{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--accent);margin-bottom:16px;}
+  .notice-body{font-size:0.95rem;line-height:1.8;color:var(--text-mid);}
+  .notice-body strong{color:var(--accent);display:block;margin-top:12px;font-size:1rem;}
+</style>
+<link rel="stylesheet" href="../assets/i18n.css">
+  <link rel="stylesheet" href="../assets/cute-pack.css">
+  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(90,140,110,.18);--cp-dot-1:rgba(140,180,155,.10);}</style>
+<style>
+  .item-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(90,120,100,0.12);margin-bottom:18px;}
+  .item-photo{width:100%;border-radius:12px;display:block;margin-bottom:12px;}
+  .item-title{font-weight:900;color:var(--accent);font-size:1.05rem;margin-bottom:6px;}
+  .item-body{font-size:0.93rem;line-height:1.75;color:var(--text-mid);}
+  .text-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:24px 22px;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start;text-align:left;}
+  .step-n{background:var(--accent);color:#fff;border-radius:50%;width:27px;height:27px;flex:0 0 27px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.88rem;margin-top:2px;}
+  .step-t{font-size:0.94rem;line-height:1.75;color:var(--text-mid);}
+  .warn-card{background:#fff7ed;border:3px solid #d97706;border-radius:16px;padding:22px;margin-bottom:24px;}
+  .warn-title{font-weight:900;color:#b45309;margin-bottom:8px;}
+  .warn-body{font-size:0.93rem;line-height:1.75;color:#7c4a12;}
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ja">JA</button>
+  <button class="lang-btn" data-lang="zh">ZH</button>
+  <button class="lang-btn" data-lang="ko">KO</button>
+  <button class="lang-btn" data-lang="fr">FR</button>
+  <button class="lang-btn" data-lang="es">ES</button>
+</div>
+<div class="top-bar">
+  <a href="../" class="back-btn">←</a>
+  <span class="top-emoji">⚡</span>
+  <div class="top-title" data-i18n="pageTitle">Circuit Breaker</div>
+</div>
+<div class="content">
+  <div class="item-card">
+    <img class="item-photo" src="img/breaker.jpg" alt="">
+    <div class="item-body" data-i18n="intro">The breaker panel is on the wall, as shown in the photo. If the power goes out in the whole room, the breaker may have tripped.</div>
+    <div class="step"><div class="step-n">1</div><div class="step-t" data-i18n="s1">Turn off the appliances you were using (air conditioner, microwave, etc.).</div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-t" data-i18n="s2">Open the panel and flip the tripped switch (the one on the 切 side) back to 入.</div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-t" data-i18n="s3">If it trips again right away, do not touch it further — please contact us.</div></div>
+  </div>
+  <div class="back-footer">
+    <a href="../" data-i18n="backToMenu">← Back to Menu</a>
+  </div>
+</div>
+<script>
+const S={"en": {"intro": "The breaker panel is on the wall, as shown in the photo. If the power goes out in the whole room, the breaker may have tripped.", "s1": "Turn off the appliances you were using (air conditioner, microwave, etc.).", "s2": "Open the panel and flip the tripped switch (the one on the 切 side) back to 入.", "s3": "If it trips again right away, do not touch it further — please contact us.", "backToMenu": "← Back to Menu", "pageTitle": "Circuit Breaker"}, "ja": {"intro": "分電盤は写真のように壁にあります。部屋全体の電気が消えたときは、ブレーカーが落ちている可能性があります。", "s1": "使用中の家電（エアコン・電子レンジなど）の電源を切ります。", "s2": "パネルを開け、落ちているスイッチ（「切」側）を「入」に戻します。", "s3": "すぐまた落ちる場合は、それ以上触らずご連絡ください。", "backToMenu": "← メニューへ戻る", "pageTitle": "ブレーカー"}, "zh": {"intro": "配电箱在墙上，如照片所示。如果整个房间停电，可能是断路器跳闸了。", "s1": "关掉正在使用的电器（空调、微波炉等）。", "s2": "打开面板，把跳下的开关（切一侧）拨回入。", "s3": "如果马上又跳闸，请不要再动，并与我们联系。", "backToMenu": "← 返回菜单", "pageTitle": "断路器"}, "ko": {"intro": "분전반은 사진처럼 벽에 있습니다. 방 전체 전기가 나갔다면 차단기가 떨어졌을 수 있습니다.", "s1": "사용 중인 가전(에어컨, 전자레인지 등)의 전원을 끕니다.", "s2": "패널을 열고 떨어진 스위치(切 쪽)를 入로 올립니다.", "s3": "바로 다시 떨어지면 더 이상 만지지 말고 연락해 주세요.", "backToMenu": "← 메뉴로 돌아가기", "pageTitle": "차단기"}, "fr": {"intro": "Le tableau électrique est au mur, comme sur la photo. Si le courant se coupe dans tout le logement, le disjoncteur a peut-être sauté.", "s1": "Éteignez les appareils en cours d’utilisation (climatisation, micro-ondes, etc.).", "s2": "Ouvrez le panneau et relevez l’interrupteur qui a sauté (côté 切) sur 入.", "s3": "S’il saute à nouveau aussitôt, n’y touchez plus et contactez-nous.", "backToMenu": "← Retour au menu", "pageTitle": "Disjoncteur"}, "es": {"intro": "El cuadro eléctrico está en la pared, como en la foto. Si se corta la luz en todo el alojamiento, puede haber saltado el interruptor.", "s1": "Apague los aparatos que estaba usando (aire acondicionado, microondas, etc.).", "s2": "Abra el panel y suba el interruptor que saltó (lado 切) a 入.", "s3": "Si vuelve a saltar enseguida, no lo toque más y contáctenos.", "backToMenu": "← Volver al menú", "pageTitle": "Interruptor"}};
+</script>
+<script src="../assets/i18n.js"></script>
+<script>
+  I18N.init({ strings: S });
+</script>
+  <script src="../assets/cute-pack.js" defer></script>
+</body>
+</html>

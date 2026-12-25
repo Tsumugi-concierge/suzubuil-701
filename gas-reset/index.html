@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fef3c7'/%3E%3Crect x='20' y='7' width='3' height='6' rx='1.5' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Cpath d='M5,17 Q5,15 7,14 L16,6 L25,14 Q27,15 27,17 Z' fill='none' stroke='%235b8a6e' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='7' y='16' width='18' height='11' rx='2.5' fill='none' stroke='%235b8a6e' stroke-width='2'/%3E%3Cpath d='M14,27 L14,22 Q14,19.5 16,19.5 Q18,19.5 18,22 L18,27' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3Ccircle cx='21.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Reset — Suzu Verde 701</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{--accent: #3f6b4f;--accent-light: #dcebe0;--cream:#f4f8f4;--text-dark:#3a3232;--text-mid:#6b5a5a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
+  .top-bar{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 70%,black) 100%);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
+  .back-btn{background:rgba(255,255,255,0.25);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:#fff;text-decoration:none;flex-shrink:0;transition:background 0.2s;}
+  .back-btn:hover{background:rgba(255,255,255,0.4);}
+  .top-title{font-family:'Pacifico',cursive;font-size:1.3rem;color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,0.2);flex:1;}
+  .top-emoji{font-size:1.8rem;}
+  .content{padding:20px 16px 40px;max-width:640px;margin:0 auto;}
+  .back-footer{text-align:center;margin-top:28px;padding-bottom:20px;}
+  .back-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;background:var(--accent-light);padding:12px 24px;border-radius:50px;transition:opacity 0.2s;}
+  .back-footer a:hover{opacity:0.8;}
+  /* Language switcher styles moved to shared assets/i18n.css */
+  .notice-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .notice-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
+  .notice-title{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--accent);margin-bottom:16px;}
+  .notice-body{font-size:0.95rem;line-height:1.8;color:var(--text-mid);}
+  .notice-body strong{color:var(--accent);display:block;margin-top:12px;font-size:1rem;}
+</style>
+<link rel="stylesheet" href="../assets/i18n.css">
+  <link rel="stylesheet" href="../assets/cute-pack.css">
+  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(90,140,110,.18);--cp-dot-1:rgba(140,180,155,.10);}</style>
+<style>
+  .item-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(90,120,100,0.12);margin-bottom:18px;}
+  .item-photo{width:100%;border-radius:12px;display:block;margin-bottom:12px;}
+  .item-title{font-weight:900;color:var(--accent);font-size:1.05rem;margin-bottom:6px;}
+  .item-body{font-size:0.93rem;line-height:1.75;color:var(--text-mid);}
+  .text-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:24px 22px;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start;text-align:left;}
+  .step-n{background:var(--accent);color:#fff;border-radius:50%;width:27px;height:27px;flex:0 0 27px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.88rem;margin-top:2px;}
+  .step-t{font-size:0.94rem;line-height:1.75;color:var(--text-mid);}
+  .warn-card{background:#fff7ed;border:3px solid #d97706;border-radius:16px;padding:22px;margin-bottom:24px;}
+  .warn-title{font-weight:900;color:#b45309;margin-bottom:8px;}
+  .warn-body{font-size:0.93rem;line-height:1.75;color:#7c4a12;}
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ja">JA</button>
+  <button class="lang-btn" data-lang="zh">ZH</button>
+  <button class="lang-btn" data-lang="ko">KO</button>
+  <button class="lang-btn" data-lang="fr">FR</button>
+  <button class="lang-btn" data-lang="es">ES</button>
+</div>
+<div class="top-bar">
+  <a href="../" class="back-btn">←</a>
+  <span class="top-emoji">🔥</span>
+  <div class="top-title" data-i18n="pageTitle">Gas Reset</div>
+</div>
+<div class="content">
+  <div class="text-card">
+    <div class="item-body" data-i18n="intro">If the hot water and gas suddenly stop, the gas meter may have shut off the gas for safety (for example after an earthquake or very long use).</div>
+    <div class="step"><div class="step-n">1</div><div class="step-t" data-i18n="s1">Turn off all gas appliances (stove burners and the water heater).</div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-t" data-i18n="s2">Go to the gas meter outside (see the photos).</div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-t" data-i18n="s3">Remove the black cap on the left side of the meter, and press the button underneath firmly. The red lamp will light up or blink.</div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-t" data-i18n="s4">Put the cap back and wait about 3 minutes. When the lamp stops blinking, the gas is back.</div></div>
+  </div>
+  <div class="item-card">
+    <img class="item-photo" src="img/meter-wide.jpg" alt="">
+    <img class="item-photo" src="img/meter-close.jpg" alt="">
+  </div>
+  <div class="warn-card">
+    <div class="warn-title" data-i18n="warnT">⚠️ If you smell gas</div>
+    <div class="warn-body" data-i18n="warn">Do not reset the meter. Open the windows, do not use any flames, and contact us right away.</div>
+  </div>
+  <div class="back-footer">
+    <a href="../" data-i18n="backToMenu">← Back to Menu</a>
+  </div>
+</div>
+<script>
+const S={"en": {"intro": "If the hot water and gas suddenly stop, the gas meter may have shut off the gas for safety (for example after an earthquake or very long use).", "s1": "Turn off all gas appliances (stove burners and the water heater).", "s2": "Go to the gas meter outside (see the photos).", "s3": "Remove the black cap on the left side of the meter, and press the button underneath firmly. The red lamp will light up or blink.", "s4": "Put the cap back and wait about 3 minutes. When the lamp stops blinking, the gas is back.", "warnT": "⚠️ If you smell gas", "warn": "Do not reset the meter. Open the windows, do not use any flames, and contact us right away.", "backToMenu": "← Back to Menu", "pageTitle": "Gas Reset"}, "ja": {"intro": "急にお湯やガスが止まったときは、ガスメーターが安全のためにガスを遮断している場合があります（地震のあとや長時間の使用など）。", "s1": "ガスコンロや給湯器など、すべてのガス器具を止めます。", "s2": "屋外のガスメーターのところへ行きます（写真参照）。", "s3": "メーター左側の黒いキャップを外し、中のボタンを奥までしっかり押します。赤いランプが点灯・点滅します。", "s4": "キャップを戻し、約3分待ちます。ランプの点滅が止まれば復帰完了です。", "warnT": "⚠️ ガスの臭いがするとき", "warn": "復帰操作はしないでください。窓を開け、火は使わず、すぐにご連絡ください。", "backToMenu": "← メニューへ戻る", "pageTitle": "ガスメーター復帰"}, "zh": {"intro": "如果热水和燃气突然停止，燃气表可能出于安全原因切断了燃气（例如地震后或长时间使用后）。", "s1": "关闭所有燃气设备（炉灶、热水器等）。", "s2": "到室外的燃气表处（见照片）。", "s3": "取下表左侧的黑色盖子，用力按到底里面的按钮。红色指示灯会亮起或闪烁。", "s4": "盖回盖子，等待约3分钟。指示灯停止闪烁即恢复供气。", "warnT": "⚠️ 如果闻到燃气味", "warn": "请不要进行复位操作。打开窗户，不要使用明火，并立即与我们联系。", "backToMenu": "← 返回菜单", "pageTitle": "燃气表复位"}, "ko": {"intro": "온수와 가스가 갑자기 멈추면 가스계량기가 안전을 위해 가스를 차단했을 수 있습니다(지진 후나 장시간 사용 시 등).", "s1": "가스레인지, 온수기 등 모든 가스기기를 끕니다.", "s2": "실외 가스계량기가 있는 곳으로 갑니다(사진 참조).", "s3": "계량기 왼쪽의 검은 캡을 열고 안쪽 버튼을 끝까지 꾹 누릅니다. 빨간 램프가 켜지거나 깜빡입니다.", "s4": "캡을 다시 닫고 약 3분 기다립니다. 램프 깜빡임이 멈추면 복구 완료입니다.", "warnT": "⚠️ 가스 냄새가 날 때", "warn": "복구 조작을 하지 마세요. 창문을 열고 불을 사용하지 말고 즉시 연락해 주세요.", "backToMenu": "← 메뉴로 돌아가기", "pageTitle": "가스 복구"}, "fr": {"intro": "Si l’eau chaude et le gaz s’arrêtent soudainement, le compteur de gaz a peut-être coupé le gaz par sécurité (par exemple après un séisme ou une utilisation très longue).", "s1": "Éteignez tous les appareils à gaz (cuisinière, chauffe-eau).", "s2": "Allez au compteur de gaz à l’extérieur (voir les photos).", "s3": "Retirez le capuchon noir sur le côté gauche du compteur et appuyez fermement sur le bouton en dessous. Le voyant rouge s’allume ou clignote.", "s4": "Remettez le capuchon et attendez environ 3 minutes. Quand le voyant cesse de clignoter, le gaz est rétabli.", "warnT": "⚠️ Si vous sentez une odeur de gaz", "warn": "Ne réarmez pas le compteur. Ouvrez les fenêtres, n’utilisez aucune flamme et contactez-nous immédiatement.", "backToMenu": "← Retour au menu", "pageTitle": "Réarmement du gaz"}, "es": {"intro": "Si el agua caliente y el gas se detienen de repente, el contador de gas puede haber cortado el suministro por seguridad (por ejemplo, tras un terremoto o un uso muy prolongado).", "s1": "Apague todos los aparatos de gas (cocina y calentador de agua).", "s2": "Vaya al contador de gas en el exterior (vea las fotos).", "s3": "Retire la tapa negra del lado izquierdo del contador y pulse firmemente el botón interior. La luz roja se encenderá o parpadeará.", "s4": "Vuelva a poner la tapa y espere unos 3 minutos. Cuando la luz deje de parpadear, el gas estará restablecido.", "warnT": "⚠️ Si huele a gas", "warn": "No realice el rearme. Abra las ventanas, no use llamas y contáctenos de inmediato.", "backToMenu": "← Volver al menú", "pageTitle": "Restablecer el gas"}};
+</script>
+<script src="../assets/i18n.js"></script>
+<script>
+  I18N.init({ strings: S });
+</script>
+  <script src="../assets/cute-pack.js" defer></script>
+</body>
+</html>

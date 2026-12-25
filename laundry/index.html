@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fef3c7'/%3E%3Crect x='20' y='7' width='3' height='6' rx='1.5' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Cpath d='M5,17 Q5,15 7,14 L16,6 L25,14 Q27,15 27,17 Z' fill='none' stroke='%235b8a6e' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='7' y='16' width='18' height='11' rx='2.5' fill='none' stroke='%235b8a6e' stroke-width='2'/%3E%3Cpath d='M14,27 L14,22 Q14,19.5 16,19.5 Q18,19.5 18,22 L18,27' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3Ccircle cx='21.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laundry — Suzu Verde 701</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{--accent: #3f6b4f;--accent-light: #dcebe0;--cream:#f4f8f4;--text-dark:#3a3232;--text-mid:#6b5a5a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
+  .top-bar{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 70%,black) 100%);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
+  .back-btn{background:rgba(255,255,255,0.25);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:#fff;text-decoration:none;flex-shrink:0;transition:background 0.2s;}
+  .back-btn:hover{background:rgba(255,255,255,0.4);}
+  .top-title{font-family:'Pacifico',cursive;font-size:1.3rem;color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,0.2);flex:1;}
+  .top-emoji{font-size:1.8rem;}
+  .content{padding:20px 16px 40px;max-width:640px;margin:0 auto;}
+  .back-footer{text-align:center;margin-top:28px;padding-bottom:20px;}
+  .back-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;background:var(--accent-light);padding:12px 24px;border-radius:50px;transition:opacity 0.2s;}
+  .back-footer a:hover{opacity:0.8;}
+  /* Language switcher styles moved to shared assets/i18n.css */
+  .notice-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .notice-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
+  .notice-title{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--accent);margin-bottom:16px;}
+  .notice-body{font-size:0.95rem;line-height:1.8;color:var(--text-mid);}
+  .notice-body strong{color:var(--accent);display:block;margin-top:12px;font-size:1rem;}
+</style>
+<link rel="stylesheet" href="../assets/i18n.css">
+  <link rel="stylesheet" href="../assets/cute-pack.css">
+  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(90,140,110,.18);--cp-dot-1:rgba(140,180,155,.10);}</style>
+<style>
+  .item-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(90,120,100,0.12);margin-bottom:18px;}
+  .item-photo{width:100%;border-radius:12px;display:block;margin-bottom:12px;}
+  .item-title{font-weight:900;color:var(--accent);font-size:1.05rem;margin-bottom:6px;}
+  .item-body{font-size:0.93rem;line-height:1.75;color:var(--text-mid);}
+  .text-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:24px 22px;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start;text-align:left;}
+  .step-n{background:var(--accent);color:#fff;border-radius:50%;width:27px;height:27px;flex:0 0 27px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.88rem;margin-top:2px;}
+  .step-t{font-size:0.94rem;line-height:1.75;color:var(--text-mid);}
+  .warn-card{background:#fff7ed;border:3px solid #d97706;border-radius:16px;padding:22px;margin-bottom:24px;}
+  .warn-title{font-weight:900;color:#b45309;margin-bottom:8px;}
+  .warn-body{font-size:0.93rem;line-height:1.75;color:#7c4a12;}
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ja">JA</button>
+  <button class="lang-btn" data-lang="zh">ZH</button>
+  <button class="lang-btn" data-lang="ko">KO</button>
+  <button class="lang-btn" data-lang="fr">FR</button>
+  <button class="lang-btn" data-lang="es">ES</button>
+</div>
+<div class="top-bar">
+  <a href="../" class="back-btn">←</a>
+  <span class="top-emoji">🧺</span>
+  <div class="top-title" data-i18n="pageTitle">Laundry</div>
+</div>
+<div class="content">
+  <div class="item-card">
+    <img class="item-photo" src="img/washer.jpg" alt="">
+    <div class="item-body" data-i18n="intro">The washing machine is a washer-dryer. The Wash & Dry course washes and dries in one cycle.</div>
+    <div class="step"><div class="step-n">1</div><div class="step-t" data-i18n="s1">Press the power button (電源 入).</div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-t" data-i18n="s2">Put the laundry in and close the door.</div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-t" data-i18n="s3">Put detergent in the detergent tray.</div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-t" data-i18n="s4">Choose a course: 標準 (Standard), or 洗〜乾 (Wash & Dry) to dry as well.</div></div>
+    <div class="step"><div class="step-n">5</div><div class="step-t" data-i18n="s5">Press スタート (Start).</div></div>
+  </div>
+  <div class="back-footer">
+    <a href="../" data-i18n="backToMenu">← Back to Menu</a>
+  </div>
+</div>
+<script>
+const S={"en": {"intro": "The washing machine is a washer-dryer. The Wash & Dry course washes and dries in one cycle.", "s1": "Press the power button (電源 入).", "s2": "Put the laundry in and close the door.", "s3": "Put detergent in the detergent tray.", "s4": "Choose a course: 標準 (Standard), or 洗〜乾 (Wash & Dry) to dry as well.", "s5": "Press スタート (Start).", "backToMenu": "← Back to Menu", "pageTitle": "Laundry"}, "ja": {"intro": "洗濯乾燥機です。「洗〜乾」コースなら洗濯から乾燥まで続けて行います。", "s1": "電源を入れます。", "s2": "洗濯物を入れてドアを閉めます。", "s3": "洗剤投入口に洗剤を入れます。", "s4": "コースを選びます（標準／洗〜乾は乾燥まで行います）。", "s5": "スタートを押します。", "backToMenu": "← メニューへ戻る", "pageTitle": "洗濯"}, "zh": {"intro": "这是洗烘一体机。选择“洗〜乾”程序可一次完成洗涤和烘干。", "s1": "按下电源键。", "s2": "放入衣物并关好机门。", "s3": "在洗涤剂盒中加入洗衣液。", "s4": "选择程序：標準（标准），或洗〜乾（洗涤并烘干）。", "s5": "按下启动键（スタート）。", "backToMenu": "← 返回菜单", "pageTitle": "洗衣"}, "ko": {"intro": "세탁건조기입니다. '洗〜乾' 코스를 선택하면 세탁부터 건조까지 한 번에 진행됩니다.", "s1": "전원을 켭니다.", "s2": "세탁물을 넣고 문을 닫습니다.", "s3": "세제 투입구에 세제를 넣습니다.", "s4": "코스를 선택합니다(標準 표준 / 洗〜乾은 건조까지).", "s5": "시작(スタート)을 누릅니다.", "backToMenu": "← 메뉴로 돌아가기", "pageTitle": "세탁"}, "fr": {"intro": "La machine est un lave-linge séchant. Le programme 洗〜乾 lave et sèche en un seul cycle.", "s1": "Allumez la machine (電源).", "s2": "Mettez le linge et fermez la porte.", "s3": "Versez la lessive dans le bac prévu.", "s4": "Choisissez un programme : 標準 (standard) ou 洗〜乾 (lavage + séchage).", "s5": "Appuyez sur スタート (démarrer).", "backToMenu": "← Retour au menu", "pageTitle": "Laverie"}, "es": {"intro": "La máquina es una lavadora-secadora. El programa 洗〜乾 lava y seca en un solo ciclo.", "s1": "Encienda la máquina (電源).", "s2": "Ponga la ropa y cierre la puerta.", "s3": "Ponga detergente en el compartimento.", "s4": "Elija un programa: 標準 (estándar) o 洗〜乾 (lavar y secar).", "s5": "Pulse スタート (inicio).", "backToMenu": "← Volver al menú", "pageTitle": "Lavandería"}};
+</script>
+<script src="../assets/i18n.js"></script>
+<script>
+  I18N.init({ strings: S });
+</script>
+  <script src="../assets/cute-pack.js" defer></script>
+</body>
+</html>
