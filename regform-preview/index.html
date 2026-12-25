@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Guest Registration — Suzu Verde 701 (Preview)</title>
+<style>
+  :root{--acc:#3f6b4f;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;background:#eef2ee;color:#33302e;}
+  .preview-bar{background:#33302e;color:#fff;text-align:center;font-size:.78rem;padding:8px 10px;}
+  .toggle{display:flex;gap:8px;max-width:430px;margin:12px auto 0;padding:0 12px;}
+  .toggle button{flex:1;padding:9px;border-radius:50px;border:2px solid #3f6b4f;background:#fff;font-weight:800;cursor:pointer;font-size:.9rem;}
+  .toggle button.on701{background:#3f6b4f;color:#fff;}
+  .toggle button.b602{border-color:#c26d8a;}
+  .toggle button.on602{background:#c26d8a;color:#fff;border-color:#c26d8a;}
+  .phone{max-width:430px;margin:12px auto 30px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(60,80,70,.18);}
+  .hero{position:relative;}
+  .hero img{width:100%;height:170px;object-fit:cover;display:block;}
+  .hero .ov{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 12px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;}
+  .hero .nm{font-size:1.35rem;font-weight:900;}
+  .hero .ad{font-size:.8rem;opacity:.92;}
+  .body{padding:18px;}
+  h1{font-size:1.05rem;font-weight:900;}
+  .intro{font-size:.84rem;line-height:1.65;color:#6b5a5a;margin:8px 0 16px;}
+  .card{border:1px solid #e3e8e3;border-radius:14px;padding:16px 14px;margin-bottom:16px;}
+  .ct{font-weight:900;margin-bottom:12px;font-size:1rem;color:var(--acc);}
+  .row{margin-bottom:12px;}
+  label{display:block;font-size:.8rem;font-weight:700;margin-bottom:5px;}
+  label .opt{font-weight:400;font-size:.72rem;color:#6b5a5a;}
+  input,select{width:100%;padding:10px;border:1px solid #d8ded8;border-radius:9px;background:#f7f9f7;font-size:.88rem;color:#33302e;}
+  .up{border:2px dashed #c4cec4;border-radius:12px;padding:16px;text-align:center;font-weight:800;font-size:.88rem;margin-bottom:12px;color:#33302e;}
+  .up span{font-weight:400;font-size:.74rem;color:#6b5a5a;}
+  .guest2{display:flex;justify-content:space-between;align-items:center;}
+  .guest2 .t{font-weight:800;font-size:.95rem;}
+  .guest2 .d{font-size:.78rem;color:#6b5a5a;line-height:1.55;margin-top:4px;}
+  .plus{font-size:1.2rem;color:#6b5a5a;}
+  .privacy{font-size:.72rem;line-height:1.65;color:#6b5a5a;}
+  .submit{width:100%;padding:15px;border:none;border-radius:50px;background:var(--acc);color:#fff;font-size:1rem;font-weight:900;margin-top:12px;}
+  .credit{font-size:.64rem;color:#9a8f8f;text-align:center;margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="preview-bar">デザイン案（プレビュー）— 実際のフォームではありません</div>
+<div class="toggle">
+  <button id="t701" class="on701" onclick="setRoom('701')">Suzu Verde 701</button>
+  <button id="t602" class="b602" onclick="setRoom('602')">Suzu Sakura 602</button>
+</div>
+<div class="phone">
+  <div class="hero">
+    <img src="band.jpg" alt="Miho no Matsubara and Mt. Fuji">
+    <div class="ov">
+      <div class="nm" id="pname">Suzu Verde 701</div>
+      <div class="ad">2-7 Nishimon-cho, Aoi-ku, Shizuoka-shi, Shizuoka</div>
+    </div>
+  </div>
+  <div class="body">
+    <h1>Guest Registration</h1>
+    <p class="intro">Please complete this form before your arrival. It takes about 3 minutes. Registration is required by Japanese law for all guests.</p>
+
+    <div class="card">
+      <div class="ct">Your Stay</div>
+      <div class="row"><label>Check-in date *</label><input type="date"></div>
+      <div class="row"><label>Check-out date *</label><input type="date"></div>
+      <div class="row"><label>Arrival time *</label><select><option>16:00</option><option>17:00</option><option>18:00</option><option>…</option><option>23:00 (select this if arriving later)</option></select></div>
+      <div class="row"><label>Departure time *</label><select><option>06:00 (select this if leaving earlier)</option><option>…</option><option>10:00</option></select></div>
+      <div class="row"><label>City / town before this stay *</label><input type="text" placeholder="e.g. Tokyo"></div>
+      <div class="row"><label>City / town after this stay *</label><input type="text" placeholder="e.g. Kyoto"></div>
+    </div>
+
+    <div class="card">
+      <div class="ct">Main Guest</div>
+      <div class="row"><label>Full name *</label><input type="text"></div>
+      <div class="row"><label>Date of birth *</label><input type="date"></div>
+      <div class="row"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class="row"><label>Nationality *</label><input type="text"></div>
+      <div class="row"><label>Country of residence *</label><select><option>Japan</option><option>United States</option><option>South Korea</option><option>China</option><option>Taiwan</option><option>Other</option></select></div>
+      <div class="row"><label>Home address *</label><input type="text"></div>
+      <div class="row"><label>Occupation *</label><input type="text"></div>
+      <div class="row"><label>Phone number *</label><input type="tel" placeholder="+81 …"></div>
+      <div class="row"><label>Email address</label><input type="email"></div>
+      <div class="row"><label>Passport No. <span class="opt">(only if you do not have an address in Japan)</span></label><input type="text"></div>
+      <div class="up">Passport photo *<br><span>Tap to take a photo or upload</span></div>
+      <div class="up">Photo of your ID *<br><span>Passport, driver’s licence, etc.</span></div>
+    </div>
+
+    <div class="card guest2">
+      <div>
+        <div class="t">Guest 2</div>
+        <div class="d">Same items as the Main Guest.<br>ID photo is optional if your address is in Japan<br>or you are a Japanese national.</div>
+      </div>
+      <div class="plus">＋</div>
+    </div>
+
+    <p class="privacy">Your information is used only for the guest register required by law. It is stored in a restricted location and deleted after a certain period. It is never shared with third parties except where required by law.</p>
+    <button class="submit" id="submit">Submit Registration</button>
+    <p class="credit">Photo: Miho no Matsubara and Mount Fuji — Wikimedia Commons (CC BY-SA 4.0)</p>
+  </div>
+</div>
+<script>
+  function setRoom(r){
+    var root = document.documentElement;
+    document.getElementById('pname').textContent = r==='701' ? 'Suzu Verde 701' : 'Suzu Sakura 602';
+    root.style.setProperty('--acc', r==='701' ? '#3f6b4f' : '#c26d8a');
+    document.getElementById('t701').className = r==='701' ? 'on701' : '';
+    document.getElementById('t602').className = r==='602' ? 'b602 on602' : 'b602';
+    document.title = 'Guest Registration — ' + (r==='701' ? 'Suzu Verde 701' : 'Suzu Sakura 602') + ' (Preview)';
+  }
+</script>
+</body>
+</html>
