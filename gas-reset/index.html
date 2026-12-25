@@ -259,13 +259,6 @@
     <!-- Top bar -->
     <div class="top-bar">
         
-<!-- Video card -->
-<div class="card">
-<div class="card-title" data-i18n="videoTitle">Video Guide (Osaka Gas official)</div>
-<div class="video-wrap">
-<iframe src="https://www.youtube.com/embed/0YSmTuE4r2E" title="ガスメーターの復帰手順" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-</div>
 
 <a href="../" class="back-btn" data-i18n="backBtn">← Back</a>
         <div class="top-bar-title">🔥 <span data-i18n="pageTitle">Gas Reset</span></div>
@@ -317,29 +310,29 @@
                 <li>
                     <div class="step-num">1</div>
                     <div class="step-text" data-i18n-html="step1">
-                        Go to the gas meter outside — it is located to the right of the entrance door.
-                        <span>玄関向かって右側にガスメーターがあります。</span>
+                        Go to the gas meter — it is outside the door to the left of the entrance.
+                        <span>玄関を出て左のドアの外にガスメーターがあります。</span>
                     </div>
                 </li>
                 <li>
                     <div class="step-num">2</div>
                     <div class="step-text" data-i18n-html="step2">
-                        Find the red reset button (復帰ボタン) on the meter.
-                        <span>メーター上の赤い復帰ボタンを探してください。</span>
+                        Turn the cap on the front of the meter to the left and remove it. The restore button is underneath.
+                        <span>メーター前面のキャップを左に回して外します。中に復帰ボタンがあります。</span>
                     </div>
                 </li>
                 <li>
                     <div class="step-num">3</div>
                     <div class="step-text" data-i18n-html="step3">
-                        Press and hold the button for about 3 seconds until the indicator light changes.
-                        <span>ボタンを約3秒間長押ししてください。</span>
+                        Press the restore button firmly, all the way in, until the red lamp starts blinking.
+                        <span>復帰ボタンを、赤いランプが点滅するまでしっかり奥まで押します。</span>
                     </div>
                 </li>
                 <li>
                     <div class="step-num">4</div>
                     <div class="step-text" data-i18n-html="step4">
-                        Wait about 3 minutes, then check if hot water has been restored.
-                        <span>約3分待ってからお湯が出るか確認してください。</span>
+                        Wait about 3 minutes. When the lamp stops blinking, the reset is complete — put the cap back and check the hot water.
+                        <span>約3分待ちます。ランプの点滅が止まれば復帰完了です。キャップを戻し、お湯が出るか確認してください。</span>
                     </div>
                 </li>
             </ul>
@@ -349,6 +342,14 @@
         <div class="warning" style="margin-bottom:24px;" data-i18n-html="warning">
             If you smell gas, do NOT press the reset button. Leave the apartment immediately and contact your host.
             <br>ガスの臭いがする場合は操作せず、すぐに外に出てホストにご連絡ください。
+        </div>
+
+        <!-- Video card -->
+        <div class="card">
+        <div class="card-title" data-i18n="videoTitle">Video Guide (Osaka Gas official)</div>
+        <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/0YSmTuE4r2E" title="ガスメーターの復帰手順" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
         </div>
 
         
@@ -368,10 +369,10 @@ const UI_STRINGS = {
         meterTitle: 'Gas Meter Location',
         photoCaption: '⬆ Press and hold this button',
         stepsTitle: 'Reset Steps',
-        step1: 'Go to the gas meter outside — it is located to the right of the entrance door.',
+        step1: 'Go to the gas meter — it is outside the door to the left of the entrance.',
         step2: 'Find the red reset button on the meter.',
-        step3: 'Press and hold the button for about 3 seconds until the indicator light changes.',
-        step4: 'Wait about 3 minutes, then check if hot water has been restored.',
+        step3: 'Press the restore button firmly, all the way in, until the red lamp starts blinking.',
+        step4: 'Wait about 3 minutes. When the lamp stops blinking, the reset is complete — put the cap back and check the hot water.',
         warning: 'If you smell gas, do NOT press the reset button. Leave the apartment immediately and contact your host.',
         videoTitle: 'Video Guide (Osaka Gas official)',
     },
@@ -387,9 +388,9 @@ const UI_STRINGS = {
         photoCaption: '⬆ このボタンを長押し（復帰ボタン）',
         stepsTitle: '復帰手順',
         step1: '玄関を出て右側にあるガスメーターに行きます。',
-        step2: 'メーター上の赤い復帰ボタンを探してください。',
-        step3: 'ボタンを約3秒間長押ししてください。ランプが変わるまで押し続けます。',
-        step4: '約3分待ってからお湯が出るか確認してください。',
+        step2: 'メーター前面のキャップを左に回して外します。中に復帰ボタンがあります。',
+        step3: '復帰ボタンを、赤いランプが点滅するまでしっかり奥まで押します。ランプが変わるまで押し続けます。',
+        step4: '約3分待ちます。ランプの点滅が止まれば復帰完了です。キャップを戻し、お湯が出るか確認してください。',
         warning: 'ガスの臭いがする場合は操作せず、すぐに外に出てホストにご連絡ください。',
         videoTitle: '動画ガイド（大阪ガスネットワーク公式）',
     },
