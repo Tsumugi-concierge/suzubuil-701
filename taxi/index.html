@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fef3c7'/%3E%3Crect x='20' y='7' width='3' height='6' rx='1.5' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Cpath d='M5,17 Q5,15 7,14 L16,6 L25,14 Q27,15 27,17 Z' fill='none' stroke='%235b8a6e' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='7' y='16' width='18' height='11' rx='2.5' fill='none' stroke='%235b8a6e' stroke-width='2'/%3E%3Cpath d='M14,27 L14,22 Q14,19.5 16,19.5 Q18,19.5 18,22 L18,27' fill='none' stroke='%235b8a6e' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3Ccircle cx='21.5' cy='21' r='2' fill='none' stroke='%235b8a6e' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Taxi — Suzu Verde 701</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{--accent: #3f6b4f;--accent-light: #dcebe0;--cream:#f4f8f4;--text-dark:#3a3232;--text-mid:#6b5a5a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
+  .top-bar{background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 70%,black) 100%);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
+  .back-btn{background:rgba(255,255,255,0.25);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:#fff;text-decoration:none;flex-shrink:0;transition:background 0.2s;}
+  .back-btn:hover{background:rgba(255,255,255,0.4);}
+  .top-title{font-family:'Pacifico',cursive;font-size:1.3rem;color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,0.2);flex:1;}
+  .top-emoji{font-size:1.8rem;}
+  .content{padding:20px 16px 40px;max-width:640px;margin:0 auto;}
+  .back-footer{text-align:center;margin-top:28px;padding-bottom:20px;}
+  .back-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;background:var(--accent-light);padding:12px 24px;border-radius:50px;transition:opacity 0.2s;}
+  .back-footer a:hover{opacity:0.8;}
+  /* Language switcher styles moved to shared assets/i18n.css */
+  .notice-card{background:#fff;border:3px solid var(--accent);border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(90,120,100,0.15);margin-bottom:24px;}
+  .notice-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
+  .notice-title{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--accent);margin-bottom:16px;}
+  .notice-body{font-size:0.95rem;line-height:1.8;color:var(--text-mid);}
+  .notice-body strong{color:var(--accent);display:block;margin-top:12px;font-size:1rem;}
+</style>
+<link rel="stylesheet" href="../assets/i18n.css">
+  <link rel="stylesheet" href="../assets/cute-pack.css">
+  <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(90,140,110,.18);--cp-dot-1:rgba(140,180,155,.10);}</style>
+</head>
+<body>
+<div class="lang-bar">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ja">JA</button>
+  <button class="lang-btn" data-lang="zh">ZH</button>
+  <button class="lang-btn" data-lang="ko">KO</button>
+  <button class="lang-btn" data-lang="fr">FR</button>
+  <button class="lang-btn" data-lang="es">ES</button>
+</div>
+<div class="top-bar">
+  <a href="../" class="back-btn">←</a>
+  <span class="top-emoji">🚕</span>
+  <div class="top-title" data-i18n="pageTitle">For Taxi</div>
+</div>
+<div class="content">
+  <div class="notice-card">
+    <div class="notice-title" data-i18n="noteTitle">📢 Note</div>
+    <div class="notice-body">
+      <p data-i18n="note">Japanese taxi drivers do not usually speak English. Please show the card below to your driver when you get in the taxi.</p>
+    </div>
+  </div>
+  <div class="notice-card" style="border-width:3px;">
+    <div class="notice-body" style="color:var(--text-dark);">
+      <p style="font-size:1rem;font-weight:800;">🚕 以下を運転手の方にお見せください</p>
+      <p style="margin:14px 0 4px;font-size:0.9rem;" data-i18n="dest">Destination</p>
+      <p style="font-size:1.35rem;font-weight:900;line-height:1.6;">静岡県静岡市葵区西門町2-7 スズビル701号室</p>
+      <p style="margin-top:14px;"><a href="https://www.google.com/maps/search/?api=1&query=静岡県静岡市葵区西門町2-7" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:50px;" data-i18n="mapsBtn">🗺 Google Maps</a></p>
+    </div>
+  </div>
+  <div class="notice-card">
+    <div class="notice-title" data-i18n="appsTitle">📱 Taxi Apps in Japan</div>
+    <div class="notice-body"><p data-i18n="apps">You can also book a taxi with apps such as GO or DiDi.</p></div>
+  </div>
+</div>
+  <div class="back-footer">
+    <a href="../" data-i18n="backToMenu">← Back to Menu</a>
+  </div>
+</div>
+<script>
+const S={"en": {"pageTitle": "For Taxi", "noteTitle": "📢 Note", "note": "Japanese taxi drivers do not usually speak English. Please show the card below to your driver when you get in the taxi.", "dest": "Destination", "mapsBtn": "🗺 Google Maps", "appsTitle": "📱 Taxi Apps in Japan", "apps": "You can also book a taxi with apps such as GO or DiDi.", "backToMenu": "← Back to Menu"}, "ja": {"pageTitle": "タクシーをご利用の場合", "noteTitle": "📢 お知らせ", "note": "日本のタクシー運転手の方は英語が通じない場合があります。乗車の際に、下のカードを運転手の方にお見せください。", "dest": "目的地", "mapsBtn": "🗺 Google Maps", "appsTitle": "📱 日本のタクシーアプリ", "apps": "GOやDiDiなどのアプリでもタクシーを呼べます。", "backToMenu": "← メニューへ戻る"}, "zh": {"pageTitle": "乘出租车", "noteTitle": "📢 提示", "note": "日本的出租车司机通常不会说英语。乘车时，请向司机出示下面的卡片。", "dest": "目的地", "mapsBtn": "🗺 Google Maps", "appsTitle": "📱 日本的出租车应用", "apps": "也可以使用 GO、DiDi 等应用叫车。", "backToMenu": "← 返回菜单"}, "ko": {"pageTitle": "택시 이용 시", "noteTitle": "📢 안내", "note": "일본 택시 기사님은 영어를 못하실 수 있습니다. 승차하실 때 아래 카드를 기사님께 보여주세요.", "dest": "목적지", "mapsBtn": "🗺 Google Maps", "appsTitle": "📱 일본 택시 앱", "apps": "GO, DiDi 같은 앱으로도 택시를 부를 수 있습니다.", "backToMenu": "← 메뉴로 돌아가기"}, "fr": {"pageTitle": "En taxi", "noteTitle": "📢 Remarque", "note": "Les chauffeurs de taxi japonais ne parlent généralement pas anglais. Veuillez montrer la carte ci-dessous au chauffeur en montant dans le taxi.", "dest": "Destination", "mapsBtn": "🗺 Google Maps", "appsTitle": "📱 Applications de taxi au Japon", "apps": "Vous pouvez aussi réserver un taxi avec des applications comme GO ou DiDi.", "backToMenu": "← Retour au menu"}, "es": {"pageTitle": "En taxi", "noteTitle": "📢 Nota", "note": "Los taxistas japoneses no suelen hablar inglés. Muestre la tarjeta siguiente al conductor al subir al taxi.", "dest": "Destino", "mapsBtn": "🗺 Google Maps", "appsTitle": "📱 Apps de taxi en Japón", "apps": "También puede pedir un taxi con aplicaciones como GO o DiDi.", "backToMenu": "← Volver al menú"}};
+</script>
+<script src="../assets/i18n.js"></script>
+<script>
+  I18N.init({ strings: S });
+</script>
+  <script src="../assets/cute-pack.js" defer></script>
+</body>
+</html>
