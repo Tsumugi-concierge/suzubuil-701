@@ -745,6 +745,30 @@
         <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
     </nav>
 
+        <section class="chat-section" aria-labelledby="chat-title">
+            <div class="chat-box">
+                <div class="chat-header">
+                    <div class="chat-avatar" aria-hidden="true">🤖</div>
+                    <div class="chat-hd-text">
+                        <div class="chat-hd-name" id="chat-title">Suzu Assistant</div>
+                        <div class="chat-hd-status"><span class="online-dot" aria-hidden="true"></span><span id="statusText">Always here to help!</span></div>
+                    </div>
+                </div>
+                <div class="chat-msgs" id="chatMsgs" aria-live="polite">
+                    <div class="msg bot">Hi! 😊 Welcome to Suzu Verde 701!<br>How can I help you today?</div>
+                </div>
+                <div class="quick-chips" id="quickChips" aria-label="Suggested questions">
+                    <button type="button" class="chip" data-chip="chipCheckin" onclick="askChip(this)">🕐 Check-in time?</button>
+                    <button type="button" class="chip" data-chip="chipCheckout" onclick="askChip(this)">🕔 Check-out time?</button>
+                    <button type="button" class="chip" data-chip="chipWifi" onclick="askChip(this)">📶 Wi-Fi?</button>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a question…" aria-label="Type your question">
+                    <button class="send-btn" onclick="sendMessage()" aria-label="Send message">➤</button>
+                </div>
+            </div>
+        </section>
+
     <main id="main">
         <header class="hero">
             <span class="hero-house" aria-hidden="true">🏠</span>
@@ -897,16 +921,27 @@
 
         const WIFI = { ssid: 'SuzuVerde701', password: 'hello.shizuoka', type: 'WPA' };
 
+        const CONFIG = {
+            workerUrl: 'https://concierge.info-tsumugi4.workers.dev',
+            sheetId:   '1Ex05ckGULQi-T8kmHbW6ksIHd48wQu6UCGaaN1x9hRA',
+            gids: {
+                property:    '884166015',
+                commonRules: '2144241359',
+                faq:         '44823007',
+                propertyFaq: '1958477744',
+            },
+        };
+
         let currentLang = 'en';
         let history = [];
 
         const LANG_DATA = {
-            en: { copied: 'Copied!' },
-            ja: { copied: 'コピーしました！' },
-            zh: { copied: '已复制！' },
-            ko: { copied: '복사되었습니다!' },
-            fr: { copied: 'Copié !' },
-            es: { copied: '¡Copiado!' },
+            en: { copied: 'Copied!', status: 'Always here to help!', placeholder: 'Type a question…', welcome: 'Hi! 😊 Welcome to Suzu Verde 701!<br>How can I help you today?' },
+            ja: { copied: 'コピーしました！', status: 'いつでもご質問どうぞ！', placeholder: 'ご質問を入力してください…', welcome: 'こんにちは！😊 Suzu Verde 701へようこそ！<br>何でもお気軽にどうぞ！' },
+            zh: { copied: '已复制！', status: '随时为您服务！', placeholder: '请输入您的问题…', welcome: '您好！😊 欢迎来到 Suzu Verde 701！<br>有什么可以帮您的吗？' },
+            ko: { copied: '복사되었습니다!', status: '언제든지 도와드립니다!', placeholder: '질문을 입력하세요…', welcome: '안녕하세요! 😊 Suzu Verde 701에 오신 것을 환영합니다!<br>무엇을 도와드릴까요?' },
+            fr: { copied: 'Copié !', status: 'Toujours là pour vous!', placeholder: 'Posez votre question…', welcome: 'Bonjour ! 😊 Bienvenue au Suzu Verde 701 !<br>Comment puis-je vous aider ?' },
+            es: { copied: '¡Copiado!', status: '¡Aquí para ayudarle!', placeholder: 'Escriba su pregunta…', welcome: '¡Hola! 😊 ¡Bienvenido/a al Suzu Verde 701!<br>¿En qué puedo ayudarle?' },
         };
 
         const UI_STRINGS = {
@@ -1023,7 +1058,68 @@
         // Translations applied via assets/i18n.js
 
         /* ── Wi-Fi copy ── */
-        async function copyWifi(btn, text) {
+async function sendMessage(overrideText) {
+            const input = document.getElementById('chatInput');
+            const msgs  = document.getElementById('chatMsgs');
+            const text  = (overrideText ?? input.value).trim();
+            if (!text) return;
+
+            addMsg(text, 'user');
+            history.push({ role: 'user', content: text });
+            input.value = '';
+
+            const chips = document.getElementById('quickChips');
+            if (chips) chips.style.display = 'none';
+
+            const typing = document.createElement('div');
+            typing.className = 'msg typing';
+            typing.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+            msgs.appendChild(typing);
+            msgs.scrollTop = msgs.scrollHeight;
+
+            try {
+                const res = await fetch(CONFIG.workerUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: history,
+                        lang:     currentLang,
+                        sheetId:  CONFIG.sheetId,
+                        gids:     CONFIG.gids,
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    typing.remove();
+                    addMsg(`Error ${res.status}: ${data.error?.message || 'Unknown error'}`, 'bot');
+                    return;
+                }
+                const reply = (data.content?.[0]?.text || 'Sorry, something went wrong. 😅').replace(/\*\*/g, '');
+                typing.remove();
+                history.push({ role: 'assistant', content: reply });
+                addMsg(reply, 'bot');
+            } catch (e) {
+                typing.remove();
+                addMsg('Connection error: ' + e.message, 'bot');
+            }
+        }
+
+        function addMsg(text, type) {
+            const msgs = document.getElementById('chatMsgs');
+            const el   = document.createElement('div');
+            el.className  = `msg ${type}`;
+            if (type === 'bot') el.innerHTML = text.replace(/\n/g, '<br>');
+            else el.textContent = text;
+            msgs.appendChild(el);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function askChip(btn) {
+            const key = btn.getAttribute('data-chip');
+            const q = LANG_DATA[currentLang]?.[key] || btn.textContent;
+            sendMessage(q);
+        }
+                async function copyWifi(btn, text) {
             try {
                 await navigator.clipboard.writeText(text);
             } catch {
@@ -1087,10 +1183,31 @@
         
 
         // Initialize shared i18n
+        document.getElementById('chatInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.isComposing) sendMessage();
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             I18N.init({
                 strings: UI_STRINGS,
-                onChange: (lang) => { currentLang = lang; }
+                onChange: (lang) => {
+                    currentLang = lang;
+                    const d = LANG_DATA[lang] || LANG_DATA.en;
+                    // Update chat header/placeholder and reset conversation greeting
+                    const statusEl = document.getElementById('statusText');
+                    if (statusEl) statusEl.textContent = d.status;
+                    const inputEl = document.getElementById('chatInput');
+                    if (inputEl) inputEl.placeholder = d.placeholder;
+                    history = [];
+                    const msgs = document.getElementById('chatMsgs');
+                    if (msgs) msgs.innerHTML = `<div class="msg bot">${d.welcome}</div>`;
+                    // Update quick chips using UI_STRINGS keys
+                    document.querySelectorAll('.chip').forEach(c => {
+                        const key = c.getAttribute('data-chip');
+                        const t = (UI_STRINGS[lang] || {});
+                        if (key && key in t) c.textContent = t[key];
+                    });
+                }
             });
         });
     </script>
